@@ -1,0 +1,14 @@
+bin/tool:4 regex:sh/swallow
+scripts/deploy.sh:1 regex:sh/no-errexit
+scripts/deploy.sh:2 regex:step-comment
+scripts/deploy.sh:3 regex:sh/errexit-off
+scripts/deploy.sh:4 regex:sh/cd-unchecked
+scripts/deploy.sh:5 regex:sh/backticks
+scripts/deploy.sh:6 regex:sh/eval
+scripts/deploy.sh:7 regex:sh/which
+scripts/deploy.sh:8 regex:sh/swallow
+scripts/deploy.sh:9 regex:sh/curl-nofail
+scripts/deploy.sh:9 regex:sh/pipe-to-shell
+scripts/deploy.sh:11 regex:sh/chmod-777
+scripts/deploy.sh:12 regex:sh/secret-echo
+scripts/deploy.sh:13 regex:sh/placeholder

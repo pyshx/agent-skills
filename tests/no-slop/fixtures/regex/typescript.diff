@@ -1,0 +1,18 @@
+diff --git a/web/parse.ts b/web/parse.ts
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/web/parse.ts
+@@ -0,0 +1,12 @@
++// step 4: parse input
++var count = 0;
++export function parse(raw: any, anyOf: string[]) {
++  try {
++    return JSON.parse(raw as any);
++  } catch (e) {}
++}
++// @ts-ignore
++export const later = () => { throw new Error("not implemented"); };
++fetchIt().catch(() => {});
++// TODO: remove
++const variance = 0;

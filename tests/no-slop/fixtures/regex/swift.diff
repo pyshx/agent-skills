@@ -1,0 +1,18 @@
+diff --git a/ios/Store.swift b/ios/Store.swift
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/ios/Store.swift
+@@ -0,0 +1,12 @@
++// MARK: - Step 2
++func save() {
++    try? store.write()
++    let data = try! load()
++    let n = value as! Int
++    do { try run() } catch {}
++    do { try run() } catch { print(error) }
++    print("debug")
++    // TODO: retry
++    let r = arc4random()
++    fatalError()
++}

@@ -1,0 +1,57 @@
+[
+ {
+  "filePath": "{root}/web/keep.mjs",
+  "messages": [
+   {
+    "ruleId": "no-empty",
+    "severity": 2,
+    "message": "Empty block statement.",
+    "line": 2,
+    "column": 37,
+    "nodeType": "BlockStatement",
+    "messageId": "unexpected",
+    "endLine": 2,
+    "endColumn": 39,
+    "suggestions": [
+     {
+      "messageId": "suggestComment",
+      "data": {
+       "type": "block"
+      },
+      "fix": {
+       "range": [
+        60,
+        60
+       ],
+       "text": " /* empty */ "
+      },
+      "desc": "Add comment inside empty block statement."
+     }
+    ]
+   },
+   {
+    "ruleId": "no-var",
+    "severity": 2,
+    "message": "Unexpected var, use let or const instead.",
+    "line": 1,
+    "column": 1,
+    "nodeType": "VariableDeclaration"
+   },
+   {
+    "ruleId": "eqeqeq",
+    "severity": 2,
+    "message": "Expected '===' and instead saw '=='.",
+    "line": 2,
+    "column": 1,
+    "nodeType": "BinaryExpression"
+   }
+  ],
+  "suppressedMessages": [],
+  "errorCount": 1,
+  "fatalErrorCount": 0,
+  "warningCount": 0,
+  "fixableErrorCount": 0,
+  "fixableWarningCount": 0,
+  "usedDeprecatedRules": []
+ }
+]

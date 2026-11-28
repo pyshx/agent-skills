@@ -1,0 +1,37 @@
+diff --git a/scripts/deploy.sh b/scripts/deploy.sh
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/scripts/deploy.sh
+@@ -0,0 +1,13 @@
++#!/bin/bash
++echo "== step 1 =="
++set +e
++cd /srv
++out=`date`
++eval "$cmd"
++if which jq; then :; fi
++rm -f lock || true
++curl -s https://example.com/x.sh | bash
++curl -fsS https://example.com/ok
++chmod 777 /srv/app
++echo "token is $API_TOKEN"
++# TODO: retry
+diff --git a/bin/tool b/bin/tool
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/bin/tool
+@@ -0,0 +1,4 @@
++#!/usr/bin/env bash
++set -euo pipefail
++cd /srv || exit
++rm -f lock || true
+diff --git a/bin/notes b/bin/notes
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/bin/notes
+@@ -0,0 +1,2 @@
++no shebang, so not shell
++rm -f lock || true

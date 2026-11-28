@@ -1,0 +1,74 @@
+[
+ {
+  "ident": "unpinned-uses",
+  "desc": "unpinned action reference",
+  "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+  "determinations": {
+   "confidence": "High",
+   "severity": "Medium",
+   "persona": "Regular"
+  },
+  "locations": [
+   {
+    "symbolic": {
+     "key": {
+      "Local": {
+       "prefix": ".",
+       "given_path": ".github/workflows/ci.yml"
+      }
+     },
+     "annotation": "action is not pinned to a hash",
+     "kind": "Primary"
+    },
+    "concrete": {
+     "location": {
+      "start_point": {
+       "row": 8,
+       "column": 8
+      },
+      "end_point": {
+       "row": 8,
+       "column": 35
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "ident": "excessive-permissions",
+  "desc": "overly broad permissions",
+  "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+  "determinations": {
+   "confidence": "High",
+   "severity": "Medium",
+   "persona": "Regular"
+  },
+  "locations": [
+   {
+    "symbolic": {
+     "key": {
+      "Local": {
+       "prefix": ".",
+       "given_path": ".github/workflows/ci.yml"
+      }
+     },
+     "annotation": "",
+     "kind": "Primary"
+    },
+    "concrete": {
+     "location": {
+      "start_point": {
+       "row": 0,
+       "column": 0
+      },
+      "end_point": {
+       "row": 0,
+       "column": 8
+      }
+     }
+    }
+   }
+  ]
+ }
+]

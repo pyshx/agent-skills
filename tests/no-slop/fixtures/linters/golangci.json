@@ -1,0 +1,30 @@
+{
+ "Issues": [
+  {
+   "FromLinter": "errcheck",
+   "Text": "Error return value of `os.ReadFile` is not checked",
+   "Severity": "",
+   "Pos": {
+    "Filename": "{root}/gosvc/svc.go",
+    "Offset": 112,
+    "Line": 10,
+    "Column": 5
+   },
+   "ExpectNoLint": false,
+   "ExpectedNoLintLinter": ""
+  },
+  {
+   "FromLinter": "revive",
+   "Text": "unused-receiver: method receiver 's' is not referenced",
+   "Severity": "",
+   "Pos": {
+    "Filename": "{root}/gosvc/svc.go",
+    "Offset": 112,
+    "Line": 5,
+    "Column": 5
+   },
+   "ExpectNoLint": false,
+   "ExpectedNoLintLinter": ""
+  }
+ ]
+}

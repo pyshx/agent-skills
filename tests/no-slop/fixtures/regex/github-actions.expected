@@ -1,0 +1,15 @@
+.github/workflows/ci.yml:1 regex:gha/no-permissions
+.github/workflows/ci.yml:2 regex:gha/pr-target
+.github/workflows/ci.yml:6 regex:gha/write-all
+.github/workflows/ci.yml:7 regex:gha/continue-on-error
+.github/workflows/ci.yml:9 regex:gha/step-name
+.github/workflows/ci.yml:10 regex:gha/old-action
+.github/workflows/ci.yml:10 regex:gha/unpinned-uses
+.github/workflows/ci.yml:13 regex:gha/untrusted-expr-in-run
+.github/workflows/ci.yml:14 regex:gha/run-swallow
+.github/workflows/ci.yml:14 regex:gha/set-output
+.github/workflows/ci.yml:15 regex:gha/if-constant
+.github/workflows/ci.yml:16 regex:gha/unpinned-uses
+.github/workflows/ci.yml:17 regex:gha/secrets-inherit
+.github/workflows/ci.yml:19 regex:gha/tojson-secrets
+.github/workflows/ci.yml:21 regex:gha/placeholder
