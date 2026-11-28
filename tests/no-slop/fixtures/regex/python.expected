@@ -1,0 +1,15 @@
+app/legacy.py:1 regex:py/object-base
+app/legacy.py:5 regex:py/broad-except
+app/legacy.py:6 regex:py/none-tuple
+app/legacy.py:7 regex:py/bare-except
+app/legacy.py:10 regex:py/old-typing
+app/legacy.py:11 regex:py/percent-format
+app/legacy.py:16 regex:py/except-bug-types
+app/legacy.py:17 regex:coverage-ignore
+app/legacy.py:19 regex:scaffold-name
+app/legacy.py:20 regex:todo
+app/legacy.py:21 regex:py/not-implemented
+app/legacy.py:23 regex:py/placeholder-body
+app/legacy.py:29 regex:py/swallow
+app/legacy.py:32 regex:step-comment
+app/legacy.py:33 regex:placeholder-string

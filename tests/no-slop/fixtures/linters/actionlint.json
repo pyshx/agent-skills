@@ -1,0 +1,38 @@
+[
+ {
+  "message": "the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue",
+  "filepath": ".github/workflows/ci.yml",
+  "line": 9,
+  "column": 15,
+  "kind": "action",
+  "snippet": "      - uses: actions/checkout@v2\n              ^~~~~~~~~~~~~~~~~~~",
+  "end_column": 33
+ },
+ {
+  "message": "shellcheck reported issue in this script: SC2086:info:1:6: Double quote to prevent globbing and word splitting",
+  "filepath": ".github/workflows/ci.yml",
+  "line": 9,
+  "column": 9,
+  "kind": "shellcheck",
+  "snippet": "",
+  "end_column": 12
+ },
+ {
+  "message": "shellcheck reported issue in this script: SC2129:style:1:1: Consider using { cmd1; cmd2; } >> file",
+  "filepath": ".github/workflows/ci.yml",
+  "line": 9,
+  "column": 9,
+  "kind": "shellcheck",
+  "snippet": "",
+  "end_column": 12
+ },
+ {
+  "message": "label \"ubuntu-lates\" is unknown",
+  "filepath": ".github/workflows/ci.yml",
+  "line": 9,
+  "column": 14,
+  "kind": "runner-label",
+  "snippet": "",
+  "end_column": 26
+ }
+]

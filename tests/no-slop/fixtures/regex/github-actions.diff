@@ -1,0 +1,41 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/.github/workflows/ci.yml
+@@ -0,0 +1,21 @@
++on:
++  pull_request_target:
++jobs:
++  build:
++    runs-on: ubuntu-latest
++    permissions: write-all
++    continue-on-error: true
++    steps:
++      - name: step 1
++        uses: actions/checkout@v3
++      - uses: ./local-action
++      - uses: actions/setup-go@0c52d547c9bc32b1aa3301fd7a9cb496313a4491
++      - run: echo "${{ github.event.pull_request.title }}"
++      - run: echo "::set-output name=x::1" || true
++        if: false
++      - uses: org/reusable/.github/workflows/w.yml@main
++        secrets: inherit
++        env:
++          ALL: ${{ toJSON(secrets) }}
++          TITLE: ${{ github.event.pull_request.title }}
++      # TODO: cache
+diff --git a/.github/workflows/ok.yml b/.github/workflows/ok.yml
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/.github/workflows/ok.yml
+@@ -0,0 +1,8 @@
++on: push
++permissions:
++  contents: read
++jobs:
++  a:
++    runs-on: ubuntu-latest
++    steps:
++      - run: make test

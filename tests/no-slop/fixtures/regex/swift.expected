@@ -1,0 +1,10 @@
+ios/Store.swift:1 regex:step-comment
+ios/Store.swift:3 regex:swift/try-optional-discard
+ios/Store.swift:4 regex:swift/force-try
+ios/Store.swift:5 regex:swift/force-cast
+ios/Store.swift:6 regex:swift/empty-catch
+ios/Store.swift:7 regex:swift/catch-print
+ios/Store.swift:8 regex:swift/debug-print
+ios/Store.swift:9 regex:todo
+ios/Store.swift:10 regex:swift/legacy-random
+ios/Store.swift:11 regex:swift/placeholder-fatal

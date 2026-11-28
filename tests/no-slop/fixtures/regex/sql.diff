@@ -1,0 +1,13 @@
+diff --git a/db/migrate.sql b/db/migrate.sql
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/db/migrate.sql
+@@ -0,0 +1,7 @@
++-- step 1: backfill
++SELECT * FROM users WHERE 1 = 1;
++UPDATE users SET flag = true WHERE deleted_at = NULL;
++INSERT INTO t (id) VALUES (1) ON CONFLICT DO NOTHING;
++-- TODO: index
++EXCEPTION WHEN OTHERS THEN NULL;
++SELECT id FROM users WHERE deleted_at IS NULL;

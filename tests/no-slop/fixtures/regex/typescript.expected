@@ -1,0 +1,10 @@
+web/parse.ts:1 regex:step-comment
+web/parse.ts:2 regex:ts/var
+web/parse.ts:3 regex:ts/any
+web/parse.ts:5 regex:ts/any
+web/parse.ts:6 regex:ts/empty-catch
+web/parse.ts:8 regex:ts/ts-ignore
+web/parse.ts:9 regex:placeholder-string
+web/parse.ts:9 regex:ts/placeholder
+web/parse.ts:10 regex:ts/catch-noop
+web/parse.ts:11 regex:todo

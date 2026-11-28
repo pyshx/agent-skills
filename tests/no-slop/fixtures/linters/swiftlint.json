@@ -1,0 +1,20 @@
+[
+ {
+  "file": "{root}/ios/Keep.swift",
+  "line": 2,
+  "character": 12,
+  "rule_id": "force_try",
+  "reason": "Force tries should be avoided",
+  "severity": "Error",
+  "type": "Force Try"
+ },
+ {
+  "file": "{root}/ios/Keep.swift",
+  "line": 1,
+  "character": 1,
+  "rule_id": "todo",
+  "reason": "TODOs should be resolved",
+  "severity": "Warning",
+  "type": "Todo"
+ }
+]

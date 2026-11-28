@@ -1,0 +1,7 @@
+db/migrate.sql:1 regex:step-comment
+db/migrate.sql:2 regex:sql/select-star
+db/migrate.sql:2 regex:sql/where-true
+db/migrate.sql:3 regex:sql/eq-null
+db/migrate.sql:4 regex:sql/do-nothing
+db/migrate.sql:5 regex:todo
+db/migrate.sql:6 regex:sql/when-others

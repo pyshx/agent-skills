@@ -1,0 +1,9 @@
+src/lib.rs:1 regex:step-comment
+src/lib.rs:2 regex:rust/unit-error
+src/lib.rs:3 regex:rust/unwrap
+src/lib.rs:4 regex:rust/dbg
+src/lib.rs:5 regex:rust/try-macro
+src/lib.rs:6 regex:rust/map-err-ignore
+src/lib.rs:10 regex:todo
+src/lib.rs:11 regex:rust/placeholder
+src/lib.rs:14 regex:rust/legacy-const

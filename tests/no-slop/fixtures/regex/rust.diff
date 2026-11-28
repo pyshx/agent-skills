@@ -1,0 +1,20 @@
+diff --git a/src/lib.rs b/src/lib.rs
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/src/lib.rs
+@@ -0,0 +1,14 @@
++// Phase 2: parsing
++pub fn parse(s: &str) -> Result<u32, ()> {
++    let n = s.parse().unwrap();
++    dbg!(n);
++    let m = try!(other(s));
++    s.parse().map_err(|_| ())
++}
++
++pub fn later() -> u32 {
++    // FIXME: real value
++    todo!()
++}
++
++const BIG: u32 = std::u32::MAX;

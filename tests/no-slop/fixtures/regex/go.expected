@@ -1,0 +1,9 @@
+svc/load.go:5 regex:go/ioutil
+svc/load.go:9 regex:step-comment
+svc/load.go:10 regex:go/interface-empty
+svc/load.go:12 regex:go/blank-error
+svc/load.go:14 regex:go/log-and-continue
+svc/load.go:18 regex:todo
+svc/load.go:19 regex:go/errorf-v
+svc/load.go:23 regex:go/placeholder-panic
+svc/load.go:23 regex:placeholder-string

@@ -1,0 +1,13 @@
+infra/main.tf:1 regex:step-comment
+infra/main.tf:2 regex:tf/untyped-var
+infra/main.tf:4 regex:tf/sensitive-var-unflagged
+infra/main.tf:9 regex:tf/public-member
+infra/main.tf:10 regex:tf/broad-role
+infra/main.tf:11 regex:tf/interp-only
+infra/main.tf:14 regex:tf/slash-comment
+infra/main.tf:16 regex:tf/empty-list-eq
+infra/main.tf:17 regex:tf/open-cidr
+infra/main.tf:18 regex:placeholder-string
+infra/main.tf:18 regex:tf/placeholder
+infra/main.tf:22 regex:tf/unpinned-git-module
+infra/main.tf:30 regex:tf/local-exec

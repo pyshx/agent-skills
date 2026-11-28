@@ -1,0 +1,41 @@
+diff --git a/app/legacy.py b/app/legacy.py
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/app/legacy.py
+@@ -0,0 +1,35 @@
++class Legacy(object):
++    def load(self, path):
++        try:
++            return read(path)
++        except Exception:
++            return None, "unreadable"
++        except:
++            return "", ""
++
++    def size(self, x: Optional[int]):
++        return "n=%d" % x
++
++    def guard(self):
++        try:
++            return len(self.x)
++        except (KeyError, OSError):
++            return 0  # pragma: no cover
++
++    def step2_migrate(self):
++        # TODO: real migration
++        raise NotImplementedError
++
++    def noop(self):
++        pass
++
++    def quiet(self):
++        try:
++            self.x()
++        except OSError:
++            pass
++
++# Step 3: wire it up
++NAME = "placeholder"
++steps = ("fetch", "store")
++ratio = f"{x % 7} left, 100%"

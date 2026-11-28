@@ -1,0 +1,39 @@
+diff --git a/app/service.py b/app/service.py
+index 1111111..2222222 100644
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,0 +1,20 @@
++import logging
++
++log = logging.getLogger(__name__)
++
++
++class Service:
++    steps = ("fetch", "store")
++
++    def load(self, path):
++        try:
++            return read(path)
++        except FileNotFoundError:
++            log.info("missing %s", path)
++            raise
++
++    def size(self, x):
++        if isinstance(x, int):
++            return f"n={x}, {x % 7} left, 100%"
++        password = lookup()
++        return None
+diff --git a/web/parse.ts b/web/parse.ts
+index 3333333..4444444 100644
+--- a/web/parse.ts
++++ b/web/parse.ts
+@@ -1,0 +1,9 @@
++const variance = 0;
++let company: Company | undefined;
++export function parse(raw: unknown, anyOf: string[]) {
++  try {
++    return JSON.parse(String(raw));
++  } catch (e) {
++    throw new ParseError(raw, { cause: e });
++  }
++}
