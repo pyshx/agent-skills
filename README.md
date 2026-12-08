@@ -20,6 +20,7 @@ Agent Skills I use for everyday development. Each skill is a directory with a `S
 | `session-cleanup` | Claude Code desktop app only: classify unarchived sessions, archive finished ones, and report the rest (Japanese) |
 | `no-slop` | Catch design-level slop that line-level cleanup misses: code a dependency or the repo already provides, error handling that hides failures or fails open, wrong-era idioms, leftover scaffolding, placeholder helpers. A bundled script scans the lines a branch adds |
 | `secure-change` | Security rules for changes that touch reach, identity, permissions, secrets, data, untrusted input, the supply chain, or detection: secure defaults, handling findings, and the security rows for plans, verification, review, and rollout |
+| `research-depth` | Do research like a good PhD student: pick one idea and push it past the edge of what is known instead of spreading effort across shallow directions |
 
 ## Install
 

@@ -10,7 +10,7 @@
     {
       "name": "pyshx",
       "description": "All of pyshx's Agent Skills as one plugin, invoked as pyshx:<skill-name>.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "source": "./",
       "strict": false,
       "skills": [
@@ -21,6 +21,7 @@
         "./skills/mathland",
         "./skills/no-slop",
         "./skills/open-in-editor",
+        "./skills/research-depth",
         "./skills/secure-change",
         "./skills/session-cleanup",
         "./skills/session-retrospective",
