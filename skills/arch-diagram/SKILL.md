@@ -6,10 +6,12 @@ description: >-
   diagram", "clean up this diagram", "diagram for my slides", and similar requests. The AI does
   not draw SVG freely. It declares grid placement and wiring in YAML, and the generator enforces
   the visual discipline by structure (one stroke width, colors within the style tokens,
-  orthogonal wires, casing at crossings). There are three style presets (openai = monospace
-  hairlines, slide = two pale fills, tailscale = gray pills with blue rounded wires). Layout and
-  style are orthogonal, so --style swaps the style of the same layout. Also used to embed inline
-  SVG in marp slides.
+  orthogonal wires, casing at crossings). There are five style presets (openai = monospace
+  hairlines, slide = two pale fills, tailscale = gray pills with blue rounded wires, claude =
+  ivory cards with a terracotta accent, modal = near-black with a green accent), each with a
+  light and a dark theme. Layout and style are orthogonal, so --style swaps the style of the
+  same layout and --theme dark switches it to dark mode. Also used to embed inline SVG in marp
+  slides.
 
   While this skill is installed, never draw an architecture, system, or relationship diagram as
   hand-written SVG, HTML, or CSS.
@@ -35,6 +37,7 @@ rules. Your job is to declare the diagram and check it by eye.
 ```sh
 K=<this skill>/scripts/diagkit.py      # bundled with the skill, self-contained
 uv run $K gen  spec.yaml -o out.svg    # generate (uv resolves dependencies)
+uv run $K gen  spec.yaml --style claude --theme dark   # another style, dark mode
 uv run $K png  out.svg                 # PNG through marp-cli, for visual QA
 uv run $K pdf  out.svg                 # PDF, also through marp-cli
 uv run $K lint out.svg                 # check the visual discipline (always, before shipping)
@@ -52,6 +55,13 @@ uv run $K lint out.svg                 # check the visual discipline (always, be
     triangles, Arial.
   - `tailscale` is for product docs. Warm canvas, borderless gray pills, a black hero, blue
     rounded wires, green monospace metadata.
+  - `claude` is for essays and docs with a warm tone. Ivory canvas, white rounded cards with a
+    hairline, terracotta on accent nodes and the hero, a serif title over Inter.
+  - `modal` is for developer-tool pages. Near-black canvas, dark cards with a gray hairline,
+    green on accent nodes and the hero, uppercase DM Mono labels. Dark by default.
+- Pick a theme. Every style has a light and a dark theme: `--theme dark` on the command line or
+  `theme: dark` in the spec. `modal` starts dark, so `--theme light` gives its light variant.
+  Each theme is a closed token set, so lint still holds in both.
 - For Japanese or other CJK labels, prefer the slide or tailscale style. The openai style's
   uppercase monospace assumes Latin text.
 - **Layout and style are orthogonal.** The spec describes only the layout, and
@@ -80,7 +90,7 @@ uv run $K lint out.svg                 # check the visual discipline (always, be
 ### 3. Write the YAML
 
 ```yaml
-style: openai            # openai | slide
+style: openai            # openai | slide | tailscale | claude | modal
 grid: [3, 2]             # columns, rows
 gutter: [150, 190]       # column gap, row gap (room for wire channels and labels; too narrow feels cramped)
 nodes:
@@ -117,6 +127,7 @@ containers:              # nested regions (drawn with a header band and meta in 
   tokens, so limits such as the color count still hold.
   ```yaml
   theme:
+    mode: dark                 # light | dark (the same as theme: dark when nothing else is set)
     wire: "#0E7B54"            # wire color
     tones: { a: ["#EAF4EC", "#2E7D4F"] }   # slide style pale fill / border
     font_scale: 1.4            # enlarge text only (for slides)
@@ -167,4 +178,5 @@ containers:              # nested regions (drawn with a header band and meta in 
 - `examples/` holds the three golden diagrams. gpt-live.yaml uses the openai style, cf-mcp.yaml
   uses the slide style, and ts-vpn.yaml uses the tailscale style and shows a bus merge and a
   fan-out. **Start every new diagram by copying one of them and editing it.** Don't write one
-  from scratch.
+  from scratch. The other SVGs there render the same three specs in other styles and themes
+  (`<spec>.<style>.<theme>.svg`), to show what each style looks like.

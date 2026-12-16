@@ -14,7 +14,7 @@ structure, not by configuration.
 Layout (the spec) and style are orthogonal. --style renders the same spec in another style.
 
 usage:
-  uv run diagkit.py gen  spec.yaml -o out.svg [--style tailscale]   # generate
+  uv run diagkit.py gen  spec.yaml -o out.svg [--style claude] [--theme dark]   # generate
   uv run diagkit.py png  out.svg                                    # PNG via marp-cli
   uv run diagkit.py lint out.svg                                    # check the visual discipline
 """
@@ -55,6 +55,8 @@ STYLES = {
         'label_lh': 20, 'sub_lh': 18, 'meta_lh': 18,
         'item_h': 34, 'item_gap': 10, 'item_boxed': True,
         'chip': 52,
+        'themes': {'dark': {'ink': '#F2F2F2', 'paper': '#111111', 'accent_fill': '#1E2A47',
+                            'meta_color': '#F2F2F2'}},
     },
     # slide style: slide-tool grammar (two pale fills, solid triangles, sans-serif)
     'slide': {
@@ -81,6 +83,8 @@ STYLES = {
         'item_h': 28, 'item_gap': 8, 'item_boxed': False,
         'container_pad': (24, 62, 20),
         'chip': 48,
+        'themes': {'dark': {'ink': '#E8E8E8', 'paper': '#16181C', 'meta_color': '#4CC38A',
+                            'tones': {'a': ('#1B2A42', '#5B8DEE'), 'b': ('#3A2A17', '#EC9B3B')}}},
     },
     # tailscale style: product-docs grammar (warm canvas, borderless gray pills, black hero,
     # blue rounded wires, green monospace metadata, containers with a header band)
@@ -116,6 +120,70 @@ STYLES = {
         'container_pad': (22, 76, 20),
         'container_chrome': 'header',
         'chip': 46,
+        'themes': {'dark': {'ink': '#ECEAE4', 'paper': '#1C1B18', 'card': '#34322D',
+                            'hairline': '#3A3833', 'white': '#24231F', 'hero': ('#F4F2ED', '#1F1E1A'),
+                            'dot': '#3FCF8E', 'ok': '#3FCF8E', 'ng': '#E0766F', 'meta_color': '#3FCF8E'}},
+    },
+    'claude': {
+        'stroke': 1.5,
+        'ink': '#141413',
+        'paper': '#FAF9F5',
+        'node_fill': '#FFFFFF',
+        'border': '#B0AEA5',
+        'wire': '#5E5D59',
+        'accent_fill': '#E3DACC',
+        'accent_border': '#D97757',
+        'hero': ('#D97757', '#141413'),
+        'container': ('#F0EEE6', '#D1CFC5'),
+        'radius': 12,
+        'arrow': 'tri',
+        'label_font': ('Inter', 'Medium', 14.5, 0.0),
+        'sub_font': ('Inter', 'Regular', 13.0, 0.0),
+        'title_font': ('Source Serif 4', 'SemiBold', 24.0, 0.0),
+        'edge_font': ('Inter', 'Regular', 12.5, 0.0),
+        'meta_font': ('Inter', 'Regular', 12.5, 0.0),
+        'meta_color': '#5E5D59',
+        'uppercase': False,
+        'icon_size': 26,
+        'pad': (20, 18, 16),
+        'min_node': (160, 96),
+        'label_lh': 20, 'sub_lh': 18, 'meta_lh': 18,
+        'item_h': 32, 'item_gap': 8, 'item_boxed': True,
+        'chip': 52,
+        'themes': {'dark': {'ink': '#FAF9F5', 'paper': '#1F1E1D', 'node_fill': '#30302E',
+                            'border': '#5E5D59', 'wire': '#B0AEA5', 'accent_fill': '#3D3D3A',
+                            'container': ('#262624', '#3D3D3A'), 'meta_color': '#B0AEA5'}},
+    },
+    'modal': {
+        'stroke': 1.5,
+        'ink': '#E3E5E1',
+        'paper': '#040804',
+        'node_fill': '#131412',
+        'border': '#4B4D4A',
+        'wire': '#A8ABA6',
+        'accent_fill': '#124F11',
+        'accent_border': '#7FEE64',
+        'hero': ('#7FEE64', '#040804'),
+        'container': ('#0E0F0D', '#4B4D4A'),
+        'radius': 8,
+        'arrow': 'open',
+        'label_font': ('DM Mono', 'Medium', 13.5, 0.06),
+        'sub_font': ('Inter', 'Regular', 13.0, 0.0),
+        'title_font': ('Inter', 'SemiBold', 22.0, 0.0),
+        'edge_font': ('DM Mono', 'Medium', 12.5, 0.06),
+        'meta_font': ('DM Mono', 'Medium', 12.5, 0.02),
+        'meta_color': '#7FEE64',
+        'uppercase': True,
+        'icon_size': 26,
+        'pad': (22, 20, 18),
+        'min_node': (176, 110),
+        'label_lh': 20, 'sub_lh': 18, 'meta_lh': 18,
+        'item_h': 32, 'item_gap': 8, 'item_boxed': True,
+        'chip': 52,
+        'themes': {'light': {'ink': '#10120F', 'paper': '#FCFDFC', 'node_fill': '#F4F6F4',
+                             'border': '#C4C7C1', 'wire': '#6C6E6A', 'accent_fill': '#D8F9D9',
+                             'accent_border': '#088644', 'hero': ('#10120F', '#7FEE64'),
+                             'container': ('#F9FBF9', '#D3D6D0'), 'meta_color': '#088644'}},
     },
 }
 
@@ -130,6 +198,11 @@ FONT_URLS = {
     ('IBM Plex Mono', 'Medium'): 'https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-Medium.ttf',
     ('IBM Plex Sans', 'Regular'): 'https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/IBMPlexSans%5Bwdth%2Cwght%5D.ttf',
     ('IBM Plex Sans', 'SemiBold'): 'https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/IBMPlexSans%5Bwdth%2Cwght%5D.ttf',
+    ('Inter', 'Regular'): 'https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    ('Inter', 'Medium'): 'https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    ('Inter', 'SemiBold'): 'https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    ('Source Serif 4', 'SemiBold'): 'https://raw.githubusercontent.com/google/fonts/main/ofl/sourceserif4/SourceSerif4%5Bopsz%2Cwght%5D.ttf',
+    ('DM Mono', 'Medium'): 'https://raw.githubusercontent.com/google/fonts/main/ofl/dmmono/DMMono-Medium.ttf',
 }
 
 ICON_SOURCES = {
@@ -340,9 +413,10 @@ def node_paint(n, st):
     if 'tones' in st and n.tone in st.get('tones', {}):
         pale, border = st['tones'][n.tone]
         return (pale if n.fill_mode == 'pale' else paper), border, ink
+    border = st.get('border', ink)
     if n.accent or n.tone == 'b':
-        return st.get('accent_fill', paper), ink, ink
-    return paper, ink, ink
+        return st.get('accent_fill', paper), st.get('accent_border', border), ink
+    return st.get('node_fill', paper), border, ink
 
 
 # ============================================================ routing
@@ -421,7 +495,9 @@ def esc(s):
 def font_attr(spec):
     fam, wt, size, tr = spec
     weights = {'Regular': 400, 'Medium': 500, 'SemiBold': 600, 'Bold': 700}
-    a = f'font-family="{fam}, ui-monospace, monospace"' if 'Mono' in fam else f'font-family="{fam}, sans-serif"'
+    generic = 'ui-monospace, monospace' if 'Mono' in fam else 'serif' if 'Serif' in fam else 'sans-serif'
+    name = f"'{fam}'" if re.search(r'\b\d', fam) else fam   # a bare CSS family name cannot hold a token that starts with a digit
+    a = f'font-family="{name}, {generic}"'
     a += f' font-size="{size}" font-weight="{weights[wt]}"'
     if tr:
         a += f' letter-spacing="{tr}em"'
@@ -437,17 +513,24 @@ def icon_g(ref, x, y, size, color, S):
 
 
 # ============================================================ gen
-def gen(spec_path, out_path, style_override=None):
+def gen(spec_path, out_path, style_override=None, mode_override=None):
     spec = yaml.safe_load(open(spec_path, encoding='utf-8'))
     style_name = style_override or spec.get('style')
     if style_name not in STYLES:
         sys.exit(f'style must be one of {list(STYLES)} (got: {style_name})')
     import copy
     st = copy.deepcopy(STYLES[style_name])
-    # theme: only the values of existing tokens can be overridden; no tokens can be added, so limits such as the color count hold
     th = spec.get('theme') or {}
+    if isinstance(th, str):
+        th = {'mode': th}
+    mode = mode_override or th.get('mode')
+    if mode not in (None, 'light', 'dark'):
+        sys.exit(f'theme mode must be light or dark (got: {mode})')
+    for k, v in st.pop('themes', {}).get(mode, {}).items():
+        st[k] = v
+    # theme: only the values of existing tokens can be overridden; no tokens can be added, so limits such as the color count hold
     for k, v in th.items():
-        if k == 'font_scale':
+        if k in ('font_scale', 'mode'):
             continue
         if k == 'tones' and isinstance(v, dict) and 'tones' in st:
             for tk, tv in v.items():
@@ -637,7 +720,7 @@ def gen(spec_path, out_path, style_override=None):
                 o.append(f'<text x="{lx:.1f}" y="{base:.1f}" {bold} '
                          f'fill="{ink}">{esc(clabel)}</text>')
             continue
-        pale, border = st['tones'][cont.get('tone', 'b')] if 'tones' in st else (accent, ink)
+        pale, border = st['tones'][cont.get('tone', 'b')] if 'tones' in st else st.get('container', (accent, ink))
         cfill = pale if cont.get('fill', 'pale') == 'pale' else paper
         o.append(f'<rect class="dk" x="{x1:.1f}" y="{y1:.1f}" width="{x2 - x1:.1f}" height="{y2 - y1:.1f}" '
                  f'rx="{st["radius"]}" fill="{cfill}" stroke="{border}" stroke-width="{S}"/>')
@@ -742,7 +825,7 @@ def gen(spec_path, out_path, style_override=None):
                 if st['item_boxed']:
                     o.append(f'<rect class="dk" x="{cx - iw / 2:.1f}" y="{y:.1f}" width="{iw}" '
                              f'height="{st["item_h"]}" rx="{max(st["radius"] - 3, 3)}" fill="{paper}" '
-                             f'stroke="{ink}" stroke-width="{S}"/>')
+                             f'stroke="{st.get("border", ink)}" stroke-width="{S}"/>')
                     o.append(f'<text x="{cx:.1f}" y="{y + st["item_h"] / 2 + 4.5:.1f}" text-anchor="middle" '
                              f'{font_attr(st["sub_font"])} fill="{ink}">{esc(it)}</text>')
                 else:
@@ -936,6 +1019,7 @@ def main():
     g.add_argument('spec')
     g.add_argument('-o', '--out')
     g.add_argument('--style', help='override the spec style (render the same layout in another style)')
+    g.add_argument('--theme', choices=['light', 'dark'], help='light or dark variant of the style')
     p = sub.add_parser('png')
     p.add_argument('svg')
     p.add_argument('--scale', type=int, default=2)
@@ -945,8 +1029,9 @@ def main():
     l.add_argument('svg')
     a = ap.parse_args()
     if a.cmd == 'gen':
-        out = a.out or a.spec.rsplit('.', 1)[0] + (f'.{a.style}' if a.style else '') + '.svg'
-        gen(a.spec, out, a.style)
+        out = a.out or (a.spec.rsplit('.', 1)[0] + (f'.{a.style}' if a.style else '')
+                        + (f'.{a.theme}' if a.theme else '') + '.svg')
+        gen(a.spec, out, a.style, a.theme)
     elif a.cmd == 'png':
         render(a.svg, 'png', a.scale)
     elif a.cmd == 'pdf':
