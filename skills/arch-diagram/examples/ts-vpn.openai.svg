@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1062 1174" width="1062" height="1174" role="img">
+<rect width="1062" height="1174" fill="#ffffff"/>
+<defs><marker id="me0" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="8.5" refY="5" orient="auto"><path d="M1,1 L8.5,5 L1,9" fill="none" stroke="#ffffff" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M1,1 L8.5,5 L1,9" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ms0" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="8.5" refY="5" orient="auto-start-reverse"><path d="M1,1 L8.5,5 L1,9" fill="none" stroke="#ffffff" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M1,1 L8.5,5 L1,9" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect class="dk" x="765.8" y="34.0" width="224.0" height="1064.0" rx="8" fill="#E7EDFB" stroke="#111111" stroke-width="1.6"/>
+<g transform="translate(834.8,42.0) scale(0.9167)" fill="none" stroke="#111111" stroke-width="1.745" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1" />
+  <rect x="2" y="16" width="6" height="6" rx="1" />
+  <rect x="9" y="2" width="6" height="6" rx="1" />
+  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+  <path d="M12 12V8" /></g>
+<text x="864.8" y="58.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#111111">Subnet</text>
+<rect class="dk" x="96.0" y="96.0" width="176.0" height="118.0" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<g transform="translate(171.0,128.0) scale(1.0833)" fill="none" stroke="#111111" stroke-width="1.477" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" />
+  <line x1="8" x2="16" y1="21" y2="21" />
+  <line x1="12" x2="12" y1="17" y2="21" /></g>
+<text x="184.0" y="177.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#111111">CLIENT</text>
+<rect class="dk" x="96.0" y="240.0" width="176.0" height="118.0" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<g transform="translate(171.0,272.0) scale(1.0833)" fill="none" stroke="#111111" stroke-width="1.477" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+  <path d="M12 18h.01" /></g>
+<text x="184.0" y="321.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#111111">CLIENT</text>
+<rect class="dk" x="96.0" y="384.0" width="176.0" height="118.0" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<g transform="translate(171.0,416.0) scale(1.0833)" fill="none" stroke="#111111" stroke-width="1.477" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" />
+  <line x1="8" x2="16" y1="21" y2="21" />
+  <line x1="12" x2="12" y1="17" y2="21" /></g>
+<text x="184.0" y="465.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#111111">CLIENT</text>
+<rect class="dk" x="96.0" y="528.0" width="176.0" height="118.0" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<g transform="translate(171.0,560.0) scale(1.0833)" fill="none" stroke="#111111" stroke-width="1.477" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" />
+  <line x1="8" x2="16" y1="21" y2="21" />
+  <line x1="12" x2="12" y1="17" y2="21" /></g>
+<text x="184.0" y="609.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#111111">CLIENT</text>
+<rect class="dk" x="96.0" y="672.0" width="176.0" height="118.0" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<g transform="translate(171.0,704.0) scale(1.0833)" fill="none" stroke="#111111" stroke-width="1.477" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+  <path d="M12 18h.01" /></g>
+<text x="184.0" y="753.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#111111">CLIENT</text>
+<rect class="dk" x="96.0" y="816.0" width="176.0" height="118.0" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<g transform="translate(171.0,848.0) scale(1.0833)" fill="none" stroke="#111111" stroke-width="1.477" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+  <path d="M12 18h.01" /></g>
+<text x="184.0" y="897.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#111111">CLIENT</text>
+<rect class="dk" x="96.0" y="960.0" width="176.0" height="118.0" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<g transform="translate(171.0,992.0) scale(1.0833)" fill="none" stroke="#111111" stroke-width="1.477" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" />
+  <line x1="8" x2="16" y1="21" y2="21" />
+  <line x1="12" x2="12" y1="17" y2="21" /></g>
+<text x="184.0" y="1041.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#111111">CLIENT</text>
+<rect class="dk" x="504.9" y="561.0" width="52" height="52" rx="10" fill="#111111"/>
+<g transform="translate(514.9,571.0) scale(1.3333)" fill="none" stroke="#ffffff" stroke-width="1.200" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" /></g>
+<text x="530.9" y="636.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#111111">TRADITIONAL VPN GATEWAY</text>
+<g transform="translate(864.8,262.0) scale(1.0833)" fill="none" stroke="#111111" stroke-width="1.477" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+  <line x1="6" x2="6.01" y1="6" y2="6" />
+  <line x1="6" x2="6.01" y1="18" y2="18" /></g>
+<text x="877.8" y="311.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#111111">SERVER</text>
+<text x="877.8" y="331.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12.5" font-weight="500" letter-spacing="0.04em" fill="#111111">7.7.7.7</text>
+<g transform="translate(864.8,550.0) scale(1.0833)" fill="none" stroke="#111111" stroke-width="1.477" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+  <line x1="6" x2="6.01" y1="6" y2="6" />
+  <line x1="6" x2="6.01" y1="18" y2="18" /></g>
+<text x="877.8" y="599.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#111111">SERVER</text>
+<text x="877.8" y="619.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12.5" font-weight="500" letter-spacing="0.04em" fill="#111111">2.2.2.2</text>
+<g transform="translate(864.8,838.0) scale(1.0833)" fill="none" stroke="#111111" stroke-width="1.477" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+  <line x1="6" x2="6.01" y1="6" y2="6" />
+  <line x1="6" x2="6.01" y1="18" y2="18" /></g>
+<text x="877.8" y="887.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#111111">SERVER</text>
+<text x="877.8" y="907.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12.5" font-weight="500" letter-spacing="0.04em" fill="#111111">9.9.9.9</text>
+<path d="M 274.5,155.0 L 388.5,155.0 L 388.5,584.5" fill="none" stroke="#ffffff" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 272.0,155.0 L 388.5,155.0 L 388.5,587.0" fill="none" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 274.5,299.0 L 388.5,299.0 L 388.5,584.5" fill="none" stroke="#ffffff" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 272.0,299.0 L 388.5,299.0 L 388.5,587.0" fill="none" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 274.5,443.0 L 388.5,443.0 L 388.5,584.5" fill="none" stroke="#ffffff" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 272.0,443.0 L 388.5,443.0 L 388.5,587.0" fill="none" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 274.5,587.0 L 388.5,587.0 L 388.5,587.0" fill="none" stroke="#ffffff" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 272.0,587.0 L 388.5,587.0 L 388.5,587.0" fill="none" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 274.5,731.0 L 388.5,731.0 L 388.5,589.5" fill="none" stroke="#ffffff" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 272.0,731.0 L 388.5,731.0 L 388.5,587.0" fill="none" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 274.5,875.0 L 388.5,875.0 L 388.5,589.5" fill="none" stroke="#ffffff" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 272.0,875.0 L 388.5,875.0 L 388.5,587.0" fill="none" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 274.5,1019.0 L 388.5,1019.0 L 388.5,589.5" fill="none" stroke="#ffffff" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 272.0,1019.0 L 388.5,1019.0 L 388.5,587.0" fill="none" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 391.0,587.0 L 502.4,587.0" fill="none" stroke="#ffffff" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 388.5,587.0 L 504.9,587.0" fill="none" stroke="#111111" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#me0)"/>
+<path d="M 559.4,587.0 L 670.9,587.0" fill="none" stroke="#ffffff" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 556.9,587.0 L 673.4,587.0" fill="none" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 673.4,584.5 L 673.4,299.0 L 787.3,299.0" fill="none" stroke="#ffffff" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 673.4,587.0 L 673.4,299.0 L 789.8,299.0" fill="none" stroke="#111111" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#me0)"/>
+<path d="M 673.4,587.0 L 673.4,587.0 L 787.3,587.0" fill="none" stroke="#ffffff" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 673.4,587.0 L 673.4,587.0 L 789.8,587.0" fill="none" stroke="#111111" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#me0)"/>
+<path d="M 673.4,589.5 L 673.4,875.0 L 787.3,875.0" fill="none" stroke="#ffffff" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 673.4,587.0 L 673.4,875.0 L 789.8,875.0" fill="none" stroke="#111111" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#me0)"/>
+<!-- diagkit:{"style": "openai", "stroke": 1.6, "ink": "#111111", "paper": "#ffffff", "colors": ["#111111", "#8B857A", "#E7EDFB", "#ffffff"], "crossings": 0, "casings": 0, "jogs": 0} -->
+</svg>

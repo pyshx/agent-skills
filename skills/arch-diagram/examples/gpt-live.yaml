@@ -1,0 +1,26 @@
+# ゴールデンテスト1: OpenAI「GPT-Live system architecture」の再現
+style: openai
+title: GPT-Live system architecture
+grid: [3, 2]
+gutter: [150, 190]
+margin: 48
+
+nodes:
+  user:    { cell: [0, 0], icon: "lucide:user", label: "USER" }
+  media:   { cell: [1, 0], icon: "lucide:monitor", label: "MEDIA\nFRONTEND" }
+  gptlive: { cell: [2, 0], icon: "lucide:audio-lines", label: "GPT-LIVE-1\nMODEL INSTANCE", sub: "Voice model" }
+  app:     { cell: [0, 1], icon: "lucide:database", label: "APPLICATION\nSERVER", sub: "Delegation and\nbusiness logic", accent: true }
+  gpt55:   { cell: [1, 1], icon: "lucide:sparkles", label: "GPT-5.5\nMODEL INSTANCE", sub: "Text model", accent: true }
+  tools:   { cell: [2, 1], label: "TOOLS", items: [Search, Code, Retrieval], accent: true }
+
+edges:
+  - { from: user.right, to: media.left, from_at: 0.32, to_at: 0.32, label: "USER AUDIO" }
+  - { from: media.left, to: user.right, from_at: 0.62, to_at: 0.62, label: "ASSISTANT AUDIO" }
+  - { from: media.right, to: gptlive.left, from_at: 0.32, to_at: 0.32 }
+  - { from: gptlive.left, to: media.right, from_at: 0.62, to_at: 0.62 }
+  - { from: media.bottom, to: app.top, from_at: 0.22, to_at: 0.3, via: 290, label: "DELEGATION REQUEST", label_at: 0.55 }
+  - { from: app.top, to: media.bottom, from_at: 0.72, to_at: 0.6, via: 360, label: "RESULTS/GUIDANCE", label_at: 0.45 }
+  - { from: app.right, to: gpt55.left, from_at: 0.35, to_at: 0.35, label: "REQUEST" }
+  - { from: gpt55.left, to: app.right, from_at: 0.68, to_at: 0.68, label: "RESULTS/GUIDANCE" }
+  - { from: gpt55.right, to: tools.left, from_at: 0.35, to_at: 0.35 }
+  - { from: tools.left, to: gpt55.right, from_at: 0.68, to_at: 0.68 }
