@@ -979,18 +979,19 @@ def render(svg_path, fmt='png', scale=2):
     m = re.search(r'width="(\d+)" height="(\d+)"', svg)
     w, h = int(m.group(1)), int(m.group(2))
     faces = ''
-    for (fam, wt), _ in FONT_URLS.items():
-        p = os.path.join(CACHE, 'fonts', f'{fam}-{wt}.ttf'.replace(' ', ''))
-        if os.path.exists(p):
-            weights = {'Regular': 400, 'Medium': 500, 'SemiBold': 600}
+    weights = {'Regular': 400, 'Medium': 500, 'SemiBold': 600}
+    for (fam, wt), url in FONT_URLS.items():
+        if re.search(rf'font-family="\'?{re.escape(fam)}\'?,', svg):
+            p = fetch(url, os.path.join(CACHE, 'fonts', f'{fam}-{wt}.ttf'.replace(' ', '')))
             faces += (f"@font-face{{font-family:'{fam}';font-weight:{weights[wt]};"
                       f"src:url('file://{p}')}}\n")
     theme_p = os.path.join(d, '_diag_theme.css')
     md_p = os.path.join(d, f'_diag_{base}.md')
     open(theme_p, 'w', encoding='utf-8').write(
         f'/* @theme diag */\n{faces}section{{width:{w}px;height:{h}px;padding:0;}}\n'
-        'section img{display:block;width:100%;height:100%;}\n')
-    open(md_p, 'w', encoding='utf-8').write(f'---\nmarp: true\ntheme: diag\n---\n\n![]({base})\n')
+        'section svg{display:block;}\n')
+    # inline, not <img>: an SVG loaded as an image cannot use the page's @font-face fonts
+    open(md_p, 'w', encoding='utf-8').write(f'---\nmarp: true\ntheme: diag\n---\n\n{svg}\n')
     out = svg_path.rsplit('.', 1)[0] + ('.png' if fmt == 'png' else '.pdf')
     cmd = (['node', MARP_BIN[0]] if MARP_BIN else ['npx', '--yes', '@marp-team/marp-cli@4'])
     # --no-stdin: with stdin attached, marp blocks waiting for Markdown input
