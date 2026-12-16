@@ -3,18 +3,20 @@
 # requires-python = ">=3.10"
 # dependencies = ["fonttools>=4.53", "pyyaml"]
 # ///
-"""diagkit — 美しいアーキテクチャ図の生成器（DSL → SVG）
+"""diagkit: a generator for beautiful architecture diagrams (DSL to SVG).
 
-思想: AIには規律を破る自由を与えない。配置（グリッド・ポート面・入れ子）は宣言させ、
-自動化は3つだけ — 直交ルーティング / ケーシング / テキスト計測によるボックスサイズ。
-線幅は一種類・色は系統トークン内・配線は直交のみ・角丸は一定 … 設定ではなく構造で強制する。
+Philosophy: never give the AI the freedom to break the visual discipline. Placement
+(grid, port sides, nesting) is declared. Only three things are automated: orthogonal
+routing, casing, and box sizing from measured text. One stroke width, colors within the
+style tokens, orthogonal wires only, and a constant corner radius are enforced by
+structure, not by configuration.
 
-レイアウト（spec）とスタイル（系統）は直交: 同じ spec を --style で別系統に描ける。
+Layout (the spec) and style are orthogonal. --style renders the same spec in another style.
 
 usage:
-  uv run diagkit.py gen  spec.yaml -o out.svg [--style tailscale]   # 生成
-  uv run diagkit.py png  out.svg                                    # headless Chrome で PNG
-  uv run diagkit.py lint out.svg                                    # 視覚規律の自己点検
+  uv run diagkit.py gen  spec.yaml -o out.svg [--style tailscale]   # generate
+  uv run diagkit.py png  out.svg                                    # PNG via marp-cli
+  uv run diagkit.py lint out.svg                                    # check the visual discipline
 """
 import argparse
 import math
@@ -30,14 +32,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, 'cache')
 
 # ============================================================ style presets
-# トークンはプリセットに閉じる。系統の混在は構造的に不可能。
+# Tokens are closed within each preset, so mixing styles is structurally impossible.
 STYLES = {
-    # openai 系統: 技術ブログの文法（ヘアライン黒・等幅大文字・開いた V 字）
+    # openai style: tech-blog grammar (black hairlines, uppercase monospace, open V arrowheads)
     'openai': {
-        'stroke': 1.6,                 # 唯一の線幅（枠・配線・アイコン全て）
+        'stroke': 1.6,                 # the only stroke width (borders, wires, and icons)
         'ink': '#111111',
         'paper': '#ffffff',
-        'accent_fill': '#E7EDFB',      # 唯一のアクセント面
+        'accent_fill': '#E7EDFB',      # the only accent fill
         'radius': 8,
         'arrow': 'open',
         'label_font': ('IBM Plex Mono', 'Medium', 14.0, 0.08),   # family, weight, size, tracking(em)
@@ -54,16 +56,16 @@ STYLES = {
         'item_h': 34, 'item_gap': 10, 'item_boxed': True,
         'chip': 52,
     },
-    # slide 系統: スライドツールの文法（淡塗り2系統・ベタ三角・サンセリフ）
+    # slide style: slide-tool grammar (two pale fills, solid triangles, sans-serif)
     'slide': {
         'stroke': 1.4,
         'ink': '#222222',
         'paper': '#ffffff',
         'radius': 5,
         'arrow': 'tri',
-        'tones': {                     # (淡い面, 枠線) の2系統。これ以上は構造的に持てない
-            'a': ('#E9F1FC', '#5B8DEE'),   # 外部＝青系
-            'b': ('#FCEEDD', '#EC9B3B'),   # 自社＝オレンジ系
+        'tones': {                     # two (pale fill, border) tones; there is no room for a third
+            'a': ('#E9F1FC', '#5B8DEE'),   # external = blue
+            'b': ('#FCEEDD', '#EC9B3B'),   # own = orange
         },
         'label_font': ('Arial', 'Bold', 15.0, 0.0),
         'sub_font': ('Arial', 'Regular', 12.5, 0.0),
@@ -80,20 +82,20 @@ STYLES = {
         'container_pad': (24, 62, 20),
         'chip': 48,
     },
-    # tailscale 系統: プロダクトドキュメントの文法
-    # （暖色地・グレーピル(枠なし)・黒ヒーロー・青い角丸配線・等幅緑メタ・ヘッダー帯コンテナ）
+    # tailscale style: product-docs grammar (warm canvas, borderless gray pills, black hero,
+    # blue rounded wires, green monospace metadata, containers with a header band)
     'tailscale': {
         'stroke': 1.8,
         'ink': '#33312B',
-        'paper': '#F4F2ED',            # キャンバス色（ケーシングもこれ）
-        'card': '#DEDAD2',             # ノードの地（フラット・枠なし）
-        'hairline': '#E4E0D8',         # 白面コンテナの枠
+        'paper': '#F4F2ED',            # canvas color (also used for casing)
+        'card': '#DEDAD2',             # node fill (flat, no border)
+        'hairline': '#E4E0D8',         # border of white containers
         'white': '#FCFBF9',
         'radius': 9,
         'arrow': 'tri',
         'chrome': 'flat',
-        'wire': '#7E97EA',             # 配線は青
-        'wire_radius': 10,             # 曲がりは角丸
+        'wire': '#7E97EA',             # wires are blue
+        'wire_radius': 10,             # bends are rounded
         'hero': ('#1F1E1A', '#FFFFFF'),
         'dot': '#12A66E',
         'ok': '#0E7B54', 'ng': '#C9564F',
@@ -105,8 +107,8 @@ STYLES = {
         'meta_color': '#0E7B54',
         'uppercase': False,
         'icon_size': 20,
-        'icon_chip': True,             # stack レイアウトではアイコンを角丸チップに載せる
-        'inline_default': True,        # アイコン＋1行ラベルは横並びピルに
+        'icon_chip': True,             # in the stack layout, put the icon on a rounded chip
+        'inline_default': True,        # an icon plus a one-line label becomes a horizontal pill
         'pad': (14, 11, 11),
         'min_node': (110, 42),
         'label_lh': 19, 'sub_lh': 16, 'meta_lh': 17,
@@ -117,14 +119,14 @@ STYLES = {
     },
 }
 
-# ローカルフォント（メトリクス実測用。Arial に無い和文グリフは 1em 幅で近似）
+# Local fonts for measuring metrics. Glyphs Arial lacks (such as CJK) are approximated as 1em wide.
 FONT_LOCAL = {
     ('Arial', 'Regular'): '/System/Library/Fonts/Supplemental/Arial.ttf',
     ('Arial', 'Bold'): '/System/Library/Fonts/Supplemental/Arial Bold.ttf',
 }
 
 FONT_URLS = {
-    # Sans は google/fonts 上ではバリアブルTTF1本（メトリクスはデフォルトインスタンスで近似）
+    # google/fonts ships Sans as one variable TTF; metrics come from its default instance
     ('IBM Plex Mono', 'Medium'): 'https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-Medium.ttf',
     ('IBM Plex Sans', 'Regular'): 'https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/IBMPlexSans%5Bwdth%2Cwght%5D.ttf',
     ('IBM Plex Sans', 'SemiBold'): 'https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/IBMPlexSans%5Bwdth%2Cwght%5D.ttf',
@@ -188,10 +190,10 @@ ICON_LICENSES = {'lucide': 'ISC (Lucide)', 'feather': 'MIT (Feather)', 'heroicon
 
 
 def load_icon(ref):
-    """'lucide:user' → (viewbox_size, inner_svg)。stroke/fill/stroke-width を剥がして継承させる"""
+    """'lucide:user' -> (viewbox_size, inner_svg). Strips stroke/fill/stroke-width so they inherit."""
     set_, _, name = ref.partition(':')
     if set_ not in ICON_SOURCES:
-        sys.exit(f'unknown icon set: {set_}（対応: {", ".join(ICON_SOURCES)}）')
+        sys.exit(f'unknown icon set: {set_} (supported: {", ".join(ICON_SOURCES)})')
     p = fetch(ICON_SOURCES[set_].format(name=name), os.path.join(CACHE, 'icons', set_, f'{name}.svg'))
     src = open(p, encoding='utf-8').read()
     vb = re.search(r'viewBox="0 0 (\d+) (\d+)"', src)
@@ -204,7 +206,7 @@ def load_icon(ref):
 
 # ============================================================ logo images
 def img_dim(path):
-    """png/jpeg/svg の寸法（アスペクト比計算用）。失敗したら正方形扱い"""
+    """Size of a png/jpeg/svg, for its aspect ratio. Falls back to a square on failure."""
     try:
         b = open(path, 'rb').read()
         if b[:8] == b'\x89PNG\r\n\x1a\n':
@@ -252,26 +254,26 @@ class Node:
         self.fit = bool(d.get('fit'))
         self.label = str(d.get('label', nid))
         self.sub = str(d['sub']) if 'sub' in d else None
-        self.meta = str(d['meta']) if 'meta' in d else None   # 等幅メタ行（IP等）
+        self.meta = str(d['meta']) if 'meta' in d else None   # monospace metadata line (an IP, for example)
         self.items = [(x.get('icon'), x.get('logo'), str(x.get('label', ''))) if isinstance(x, dict)
                       else (None, None, str(x)) for x in d.get('items', [])]
         self.icon = d.get('icon')
-        self.icon_size = float(d.get('icon_size', st['icon_size']))   # ノード単位で上書き可
-        self.logo = d.get('logo')                                     # 画像ロゴ（アイコンの代わり）
+        self.icon_size = float(d.get('icon_size', st['icon_size']))   # can be overridden per node
+        self.logo = d.get('logo')                                     # logo image (in place of an icon)
         self.logo_w = 0
         if self.logo:
             iw, ih = img_dim(self.logo)
             self.logo_w = self.icon_size * min(max(iw / max(ih, 1e-6), 0.4), 3.2)
         self.accent = bool(d.get('accent'))
-        self.hero = bool(d.get('hero'))      # 主役ノード（tailscale=黒箱 / 他系統は強調面に写像）
-        self.plain = bool(d.get('plain'))    # 箱なし（アイコン＋ラベルのみ）
+        self.hero = bool(d.get('hero'))      # hero node (black box in tailscale, accent fill in other styles)
+        self.plain = bool(d.get('plain'))    # no box (icon and label only)
         self.tone = d.get('tone')
         self.fill_mode = d.get('fill', 'pale')
         self.st = st
         up = st['uppercase']
         self.label_lines = [(l.upper() if up else l) for l in self.label.split('\n')]
         self.sub_lines = self.sub.split('\n') if self.sub else []
-        # レイアウトモード: stack（縦積み・既定）/ inline（アイコン＋1行を横並び）/ chip（アイコンチップ＋外ラベル）
+        # layout mode: stack (vertical, default) / inline (icon and one line side by side) / chip (icon chip with an outside label)
         lay = d.get('layout')
         if not lay:
             if st.get('inline_default') and (self.icon or self.logo) and len(self.label_lines) == 1 \
@@ -294,7 +296,7 @@ class Node:
         elif lay == 'chip':
             chip = st['chip']
             self.req_w = max(chip, lw, metaw)
-            self.req_h = chip  # ポートはチップに付く。ラベルはチップの下に外置き
+            self.req_h = chip  # ports attach to the chip; the label sits outside, below it
         else:
             w = max(lw, subw, metaw, itemw, self.logo_w)
             h = padt + padb
@@ -326,7 +328,7 @@ class Node:
 
 
 def node_paint(n, st):
-    """役割 → (fill, border|None, 文字色) の写像。同じ spec がどの系統でも破綻しないための解決規則"""
+    """Map a role to (fill, border|None, text color), so one spec renders cleanly in every style."""
     ink, paper = st['ink'], st['paper']
     hero = st.get('hero')
     if n.hero:
@@ -344,13 +346,14 @@ def node_paint(n, st):
 
 
 # ============================================================ routing
-SNAP = 14   # 両端のズレがこれ未満の Z ルートは直線に吸着（微妙な段差ジョグの予防）
-JOG = 14    # 内部セグメントがこれより短い＝段差ジョグとして lint が検出する閾値
+SNAP = 14   # a Z route whose ends differ by less than this snaps to a straight line (prevents slight stair-step jogs)
+JOG = 14    # an inner segment shorter than this is a stair-step jog, which lint reports
 
 
 def route(p1, d1, p2, d2, via=None):
-    """直交ポリライン。0/1/2曲がり ＋ via(チャネル座標)指定。斜めは構造的に出ない。
-    両端のズレが SNAP 未満なら中間値へ吸着して直線化する（ポートは辺の上を滑らせられる）。"""
+    """Orthogonal polyline with 0, 1, or 2 bends, plus an optional via (channel coordinate).
+    Diagonals cannot occur. If the ends differ by less than SNAP, both snap to the midpoint and
+    the wire becomes straight (ports can slide along their side)."""
     (x1, y1), (x2, y2) = p1, p2
     if d1[0] and d2[0]:
         if abs(y1 - y2) < SNAP:
@@ -390,7 +393,7 @@ def seg_cross(a, b):
 
 
 def path_d(poly, r):
-    """直交ポリライン → SVG path。r>0 なら曲がりを角丸に（tailscale 系統）"""
+    """Orthogonal polyline -> SVG path. With r > 0, bends are rounded (tailscale style)."""
     if r <= 0 or len(poly) < 3:
         return 'M ' + ' L '.join(f'{x:.1f},{y:.1f}' for x, y in poly)
     d = f'M {poly[0][0]:.1f},{poly[0][1]:.1f}'
@@ -438,10 +441,10 @@ def gen(spec_path, out_path, style_override=None):
     spec = yaml.safe_load(open(spec_path, encoding='utf-8'))
     style_name = style_override or spec.get('style')
     if style_name not in STYLES:
-        sys.exit(f'style は {list(STYLES)} から選ぶ（指定: {style_name}）')
+        sys.exit(f'style must be one of {list(STYLES)} (got: {style_name})')
     import copy
     st = copy.deepcopy(STYLES[style_name])
-    # theme: 既存トークンの「値」だけ上書きできる（トークンを増やすことはできない＝色数等の規律は保たれる）
+    # theme: only the values of existing tokens can be overridden; no tokens can be added, so limits such as the color count hold
     th = spec.get('theme') or {}
     for k, v in th.items():
         if k == 'font_scale':
@@ -452,13 +455,13 @@ def gen(spec_path, out_path, style_override=None):
         elif k in st:
             st[k] = tuple(v) if isinstance(st[k], tuple) and isinstance(v, (list, tuple)) else v
         else:
-            sys.exit(f'theme: 未知のトークン {k}（上書きできるのは {style_name} 系統の既存トークンの値だけ）')
+            sys.exit(f'theme: unknown token {k} (only the values of existing {style_name} tokens can be overridden)')
     fs = float(th.get('font_scale', 1))
-    if fs != 1:  # スライド埋め込み用の文字拡大（幾何はそのまま、文字サイズだけスケール）
+    if fs != 1:  # enlarge text for slides (geometry stays, only text size scales)
         for fk in ('label_font', 'sub_font', 'title_font', 'edge_font', 'meta_font'):
             fam, wt, size, tr = st[fk]
             st[fk] = (fam, wt, round(size * fs, 1), tr)
-    # logo: パスは spec ファイル基準で解決
+    # logo: paths resolve relative to the spec file
     for d in spec.get('nodes', {}).values():
         if d.get('logo'):
             d['logo'] = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(spec_path)), d['logo']))
@@ -477,7 +480,7 @@ def gen(spec_path, out_path, style_override=None):
     title = spec.get('title')
     top = margin + (46 if title else 0)
 
-    # グリッド寸法（同一列＝同一幅、同一行＝同一高。span ノードは寸法決定から除外）
+    # grid sizes (one width per column, one height per row; span nodes do not set sizes)
     col_w = [max([n.req_w for n in nodes.values() if n.cell[0] == c and n.span[0] == 1] + [110])
              for c in range(cols)]
     row_h = [max([n.req_h for n in nodes.values() if n.cell[1] == r and n.span[1] == 1] + [42])
@@ -490,7 +493,7 @@ def gen(spec_path, out_path, style_override=None):
         n.w = sum(col_w[c:c + sc]) + gx * (sc - 1)
         n.h = sum(row_h[r:r + sr]) + gy * (sr - 1)
         n.x, n.y = col_x[c], row_y[r]
-        if n.layout == 'chip':      # ポートはチップ矩形に付く（ラベルは外・下）
+        if n.layout == 'chip':      # ports attach to the chip rect (label outside, below)
             chip = st['chip']
             n.x += (n.w - chip) / 2
             n.y += (n.h - chip) / 2
@@ -507,7 +510,7 @@ def gen(spec_path, out_path, style_override=None):
     W = margin * 2 + sum(col_w) + gx * (cols - 1)
     H = top + margin + sum(row_h) + gy * (rows - 1)
 
-    # ---------------- 配線（通常辺＋バス合流/ファンアウト） ----------------
+    # ---------------- wires (plain edges, bus merges, and fan-outs) ----------------
     def port_of(ref, at):
         m = re.match(r'(\w+)\.(\w+)', ref)
         return nodes[m.group(1)].port(m.group(2), float(at))
@@ -522,7 +525,7 @@ def gen(spec_path, out_path, style_override=None):
         color = {'ok': st.get('ok', ink), 'ng': st.get('ng', ink)}.get(e.get('tone'), wire_default)
         if 'bus' in e:
             pts = [port_of(ref, e.get('bus_at', 0.5)) for ref in e['bus']]
-            if 'to' in e:      # 合流: 枝→幹線→1本の矢印
+            if 'to' in e:      # merge: branches -> trunk -> one arrow
                 tx, ty, td = port_of(e['to'], e.get('to_at', 0.5))
                 if td[0]:
                     trunk = e.get('via', (max(x for x, _, _ in pts) + tx) / 2)
@@ -534,7 +537,7 @@ def gen(spec_path, out_path, style_override=None):
                     for (bx, by, _) in pts:
                         add([(bx, by), (bx, trunk), (tx, trunk)], color, arrow=False)
                     add([(tx, trunk), (tx, ty)], color, label=e.get('label'))
-            else:              # 分岐: 1本→幹線→各枝に矢印
+            else:              # fan-out: one wire -> trunk -> an arrow on each branch
                 sx, sy, sd = port_of(e['from'], e.get('from_at', 0.5))
                 if sd[0]:
                     trunk = e.get('via', (sx + min(x for x, _, _ in pts)) / 2)
@@ -552,7 +555,7 @@ def gen(spec_path, out_path, style_override=None):
         add(route((x1, y1), d1, (x2, y2), d2, e.get('via')), color,
             both=bool(e.get('both')), label=e.get('label'), label_at=e.get('label_at'))
 
-    # 交差列挙（後に宣言された配線が上を通る。フルケーシングにより全交差が自動で読める）
+    # list crossings (later wires pass over earlier ones; full casing keeps every crossing readable)
     ncross = 0
     for i, w in enumerate(wires):
         for j in range(i):
@@ -561,8 +564,8 @@ def gen(spec_path, out_path, style_override=None):
                     if seg_cross(sa, sb):
                         ncross += 1
 
-    # 段差ジョグの検出: 内部セグメント（端点以外）が JOG より短い＝両端の at か via の不整合。
-    # snap で直線化されなかった残りはここで表面化させ、lint が落とす
+    # detect stair-step jogs: an inner segment (not at an end) shorter than JOG means the ends' at or
+    # the via are misaligned. Whatever snapping did not straighten surfaces here, and lint fails it
     njogs = 0
     for w in wires:
         segs = segments(w['poly'])
@@ -570,12 +573,12 @@ def gen(spec_path, out_path, style_override=None):
             if 0 < k < len(segs) - 1 and math.hypot(bx - ax, by - ay) < JOG:
                 njogs += 1
 
-    # ---------------- 描画 ----------------
+    # ---------------- drawing ----------------
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H:.0f}" '
          f'width="{W:.0f}" height="{H:.0f}" role="img">',
          f'<rect width="{W:.0f}" height="{H:.0f}" fill="{paper}"/>']
 
-    # 矢頭（系統トークン: open / tri）。白縁（キャンバス色）のケーシングを内蔵。色は配線色ごとに定義
+    # arrowheads (style token: open / tri) with built-in casing in the canvas color, one per wire color
     wire_colors = sorted({w['color'] for w in wires})
     defs = []
     for ci, col in enumerate(wire_colors):
@@ -598,7 +601,7 @@ def gen(spec_path, out_path, style_override=None):
     if title:
         o.append(f'<text x="{margin}" y="{margin + 14}" {font_attr(st["title_font"])} fill="{ink}">{esc(title)}</text>')
 
-    # コンテナ
+    # containers
     cpad = st.get('container_pad', (24, 62, 20))
     for cont in spec.get('containers', []):
         (c1, r1), (c2, r2) = cont['cells']
@@ -624,7 +627,7 @@ def gen(spec_path, out_path, style_override=None):
                 lx += 26
             base = y1 + band / 2 + 5
             fam, _, sz, tr = st['label_font']
-            bold = font_attr((fam, 'Bold', sz, tr))   # 見出しは太字（属性の二重定義はXML不正になる）
+            bold = font_attr((fam, 'Bold', sz, tr))   # headings are bold (a duplicate attribute would make the XML invalid)
             if cont.get('meta'):
                 o.append(f'<text x="{lx:.1f}" y="{base - 9:.1f}" {bold} '
                          f'fill="{ink}">{esc(clabel)}</text>')
@@ -651,7 +654,7 @@ def gen(spec_path, out_path, style_override=None):
                 o.append(f'<text x="{cx0:.1f}" y="{ly:.1f}" text-anchor="middle" '
                          f'{font_attr(st["label_font"])} fill="{ink}">{esc(clabel)}</text>')
 
-    # ノード
+    # nodes
     for n in nodes.values():
         fill, border, tcol = node_paint(n, st)
         icon_col = tcol
@@ -757,7 +760,7 @@ def gen(spec_path, out_path, style_override=None):
                              f'{font_attr(st["sub_font"])} fill="{tcol}">{esc(it)}</text>')
                 y += st['item_h'] + st['item_gap']
 
-    # 配線（宣言順。同じ経路を白縁=キャンバス色・太めで背面に複製 → どこを横切っても上が読める）
+    # wires in declaration order, each drawn first as a thicker canvas-color copy behind it, so it stays readable wherever it crosses
     def shrink(poly, d=2.5):
         p = [list(pt) for pt in poly]
         for idx, other in ((0, 1), (-1, -2)):
@@ -794,23 +797,23 @@ def gen(spec_path, out_path, style_override=None):
     allowed |= {c for v in st.values() if isinstance(v, (tuple, list))
                 for c in v if isinstance(c, str) and c.startswith('#')}
     allowed |= {c for pair in st.get('tones', {}).values() for c in pair}
-    allowed |= {'#8B857A'}  # コンテナヘッダーのメタ文字
+    allowed |= {'#8B857A'}  # metadata text in container headers
     meta = {'style': style_name, 'stroke': S, 'ink': ink, 'paper': paper,
             'colors': sorted(allowed), 'crossings': ncross, 'casings': ncross, 'jogs': njogs}
     o.append(f'<!-- diagkit:{_json.dumps(meta)} -->')
     o.append('</svg>')
     open(out_path, 'w', encoding='utf-8').write('\n'.join(o))
     print(f'{out_path}: {W:.0f}x{H:.0f} style={style_name}, nodes={len(nodes)}, wires={len(wires)}, '
-          f'crossings={ncross}（全てケーシング済み）')
+          f'crossings={ncross} (all cased)')
 
 
-# ============================================================ lint（§6チェックリストの機械化）
+# ============================================================ lint (the visual-discipline checklist, automated)
 def lint(svg_path):
     import json as _json
     src = open(svg_path, encoding='utf-8').read()
     m = re.search(r'<!-- diagkit:(\{.*?\}) -->', src)
     if not m:
-        sys.exit('diagkit が生成した SVG ではない（メタデータ無し）')
+        sys.exit('not an SVG generated by diagkit (no metadata)')
     meta = _json.loads(m.group(1))
     S, ink, paper = meta['stroke'], meta['ink'], meta['paper']
     allowed = {c.lower() for c in meta['colors']} | {'none', 'currentcolor'}
@@ -829,15 +832,15 @@ def lint(svg_path):
         sw = float(re.search(r'stroke-width="([\d.]+)"', tag).group(1))
         sc = re.search(r'scale\(([\d.]+)\)', tag)
         widths.add(round(sw * float(sc.group(1)) if sc else sw, 1))
-    check('線幅が1種類', len(widths) <= 1, f'実効幅: {sorted(widths)}')
+    check('one stroke width', len(widths) <= 1, f'effective widths: {sorted(widths)}')
 
     used = {c.lower() for c in re.findall(r'(?:fill|stroke)="(#[0-9A-Fa-f]{3,8})"', src)}
     extra = used - allowed
-    check('色が系統トークン内', not extra, f'逸脱: {sorted(extra)}' if extra else f'{len(used)}色')
+    check('colors within style tokens', not extra, f'outside tokens: {sorted(extra)}' if extra else f'{len(used)} colors')
 
     diag = 0
     for pl in re.finditer(r'<path class="dkwire" d="([^"]*)"', src):
-        # L 区間だけ直交性を見る（Q は角丸エルボー。Q の終点を「前の点」として引き継ぐ）
+        # check orthogonality on L segments only (Q is a rounded elbow; its end point becomes the previous point)
         prev = None
         for cmd in re.finditer(r'([MLQ]) ([\d.-]+),([\d.-]+)(?: ([\d.-]+),([\d.-]+))?', pl.group(1)):
             c = cmd.group(1)
@@ -847,36 +850,36 @@ def lint(svg_path):
                 if abs(prev[0] - end[0]) > 0.01 and abs(prev[1] - end[1]) > 0.01:
                     diag += 1
             prev = end
-    check('配線が全て直交', diag == 0, f'斜め線: {diag}本' if diag else '')
+    check('all wires orthogonal', diag == 0, f'diagonal segments: {diag}' if diag else '')
 
-    check('全交差にケーシング', meta['crossings'] == meta['casings'],
-          f"交差{meta['crossings']} / ケーシング{meta['casings']}")
+    check('every crossing cased', meta['crossings'] == meta['casings'],
+          f"crossings {meta['crossings']} / casings {meta['casings']}")
 
-    check('段差ジョグなし', meta.get('jogs', 0) == 0,
-          f"内部の短セグメント {meta.get('jogs', 0)}本（両端の at か via の不整合。YAML側で揃える）"
+    check('no stair-step jogs', meta.get('jogs', 0) == 0,
+          f"short inner segments: {meta.get('jogs', 0)} (the ends' at or the via are misaligned; fix them in the YAML)"
           if meta.get('jogs') else '')
 
     radii = {re.search(r'rx="([\d.]+)"', t).group(1)
              for t in re.findall(r'<rect class="dk"[^>]*>', src)}
-    check('角丸半径が2値以内(ノード/アイテム)', len(radii) <= 2, f'rx: {sorted(radii)}')
+    check('at most two corner radii (nodes/items)', len(radii) <= 2, f'rx: {sorted(radii)}')
 
     fams = {f.split(',')[0] for f in re.findall(r'font-family="([^"]*)"', src)}
-    check('書体が2種以内', len(fams) <= 2, f'{sorted(fams)}')
+    check('at most two typefaces', len(fams) <= 2, f'{sorted(fams)}')
 
-    check('テキストがtext要素', '<text' in src and 'aria-hidden' not in src)
+    check('text is in text elements', '<text' in src and 'aria-hidden' not in src)
 
-    try:  # <img>/marp 経由で読み込むには整形式XMLである必要がある（HTMLインラインより厳しい）
+    try:  # loading through <img> or marp needs well-formed XML (stricter than inline HTML)
         import xml.dom.minidom as _minidom
         _minidom.parseString(src.encode('utf-8'))
-        check('整形式XML（img/marp互換）', True)
+        check('well-formed XML (img/marp compatible)', True)
     except Exception as ex:
-        check('整形式XML（img/marp互換）', False, str(ex)[:80])
+        check('well-formed XML (img/marp compatible)', False, str(ex)[:80])
 
-    print('lint: ' + ('合格' if ok else '違反あり'))
+    print('lint: ' + ('pass' if ok else 'violations found'))
     sys.exit(0 if ok else 1)
 
 
-# ============================================================ png / pdf（marp-cli に寄せる。自作レンダラは持たない）
+# ============================================================ png / pdf (delegated to marp-cli; no renderer of our own)
 import glob as _glob
 import subprocess
 
@@ -885,7 +888,7 @@ MARP_BIN = _glob.glob(os.path.expanduser(
 
 
 def render(svg_path, fmt='png', scale=2):
-    """SVG を marp-cli で PNG / PDF に書き出す（deck と同じレンダリング経路・PDFも同じ品質）"""
+    """Render an SVG to PNG or PDF with marp-cli (the same rendering path and quality as a deck)."""
     svg_path = os.path.abspath(svg_path)
     d = os.path.dirname(svg_path)
     base = os.path.basename(svg_path)
@@ -907,7 +910,7 @@ def render(svg_path, fmt='png', scale=2):
     open(md_p, 'w', encoding='utf-8').write(f'---\nmarp: true\ntheme: diag\n---\n\n![]({base})\n')
     out = svg_path.rsplit('.', 1)[0] + ('.png' if fmt == 'png' else '.pdf')
     cmd = (['node', MARP_BIN[0]] if MARP_BIN else ['npx', '--yes', '@marp-team/marp-cli@4'])
-    # --no-stdin: 標準入力がつながったままだと marp は原稿の流入を待って止まる
+    # --no-stdin: with stdin attached, marp blocks waiting for Markdown input
     cmd += ['--no-stdin', '--html', '--allow-local-files', '--theme', theme_p]
     cmd += (['--images', 'png', '--image-scale', str(scale)] if fmt == 'png' else ['--pdf'])
     cmd += [os.path.basename(md_p), '-o', out if fmt == 'pdf' else out]
@@ -916,7 +919,7 @@ def render(svg_path, fmt='png', scale=2):
         if p.returncode != 0:
             sys.exit(f'marp failed:\n{p.stdout}\n{p.stderr}')
         if fmt == 'png':
-            one = out.rsplit('.', 1)[0] + '.001.png'   # --images は連番を付ける
+            one = out.rsplit('.', 1)[0] + '.001.png'   # --images appends a sequence number
             if os.path.exists(one):
                 os.replace(one, out)
     finally:
@@ -932,7 +935,7 @@ def main():
     g = sub.add_parser('gen')
     g.add_argument('spec')
     g.add_argument('-o', '--out')
-    g.add_argument('--style', help='spec の style を上書き（レイアウト×スタイルの組み替え）')
+    g.add_argument('--style', help='override the spec style (render the same layout in another style)')
     p = sub.add_parser('png')
     p.add_argument('svg')
     p.add_argument('--scale', type=int, default=2)

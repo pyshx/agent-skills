@@ -1,136 +1,170 @@
 ---
 name: arch-diagram
 description: >-
-  スライドやブログに使える美しいアーキテクチャ図・構成図を、diagkit（宣言DSL→SVG生成器）で作る。
-  「アーキテクチャ図を描いて」「構成図がほしい」「この図を綺麗にして」「システム図をスライドに入れたい」
-  等で起動。英語では "draw an architecture diagram", "make a system diagram", "clean up this diagram",
-  "diagram for my slides" 等。AIが自由にSVGを描くのではなく、グリッド配置と配線をYAMLで宣言し、視覚規律（線幅1種・
-  色は系統トークン内・直交配線・交差ケーシング）は生成器が構造的に強制する。系統は3プリセット
-  （openai=ヘアライン等幅 / slide=淡塗り2系統 / tailscale=グレーピルと青角丸配線）で、レイアウトと
-  スタイルは直交（--style で差し替え可能）。marpスライドへのインラインSVG埋め込みにも使う。
+  Builds clean architecture and system diagrams for slides and blog posts with diagkit, a
+  declarative DSL-to-SVG generator. Triggers on "draw an architecture diagram", "make a system
+  diagram", "clean up this diagram", "diagram for my slides", and similar requests. The AI does
+  not draw SVG freely. It declares grid placement and wiring in YAML, and the generator enforces
+  the visual discipline by structure (one stroke width, colors within the style tokens,
+  orthogonal wires, casing at crossings). There are three style presets (openai = monospace
+  hairlines, slide = two pale fills, tailscale = gray pills with blue rounded wires). Layout and
+  style are orthogonal, so --style swaps the style of the same layout. Also used to embed inline
+  SVG in marp slides.
 
-  ⚠ このスキルがある限り、アーキテクチャ図・構成図・関係図を**手書きのSVG/HTML/CSSで描いてはいけない**。
+  While this skill is installed, never draw an architecture, system, or relationship diagram as
+  hand-written SVG, HTML, or CSS.
 ---
 
-# Arch Diagram（diagkit で描くアーキテクチャ図）
+# Arch Diagram (architecture diagrams with diagkit)
 
-## 唯一の原則：図は「描かない」。「宣言する」。
+## The one principle: declare the diagram, don't draw it
 
-美しい図とそうでない図の差は、描画エンジンではなく**少数の視覚規律を最後まで守り切っているか**にある。
-このスキルでは規律は diagkit のコードが強制する。あなたの仕事は宣言と目視QAだけ：
+What separates a beautiful diagram from a plain one is not the rendering engine. It is whether a
+few visual rules hold everywhere in the figure. In this skill the diagkit code enforces those
+rules. Your job is to declare the diagram and check it by eye.
 
-- **宣言するもの**: グリッドのセル割り当て・コンテナの入れ子・ポート面（上下左右とat位置）・
-  チャネル座標（via）・ラベル・アイコン
-- **生成器がやるもの**: フォント実測によるボックスサイズ・直交ルーティング・交差の全列挙とケーシング
-- **構造的にできないこと**（やろうとするな）: 斜め線・3色目・2種類目の線幅・フォント追加・角丸の混在
+- **You declare** grid cell assignments, container nesting, port sides (top, bottom, left,
+  right, and the `at` position), channel coordinates (`via`), labels, and icons.
+- **The generator does** box sizing from measured fonts, orthogonal routing, and finding and
+  casing every crossing.
+- **The structure rules out** diagonal lines, a third color, a second stroke width, extra fonts,
+  and mixed corner radii. Don't try them.
 
-## 使い方
+## Usage
 
 ```sh
-K=<このスキル>/scripts/diagkit.py               # スキル同梱・自己完結
-uv run $K gen  spec.yaml -o out.svg    # 生成（依存は uv が自動解決）
-uv run $K png  out.svg                 # PNG（marp-cli 経由。目視QA用）
-uv run $K pdf  out.svg                 # PDF（同じく marp-cli 経由）
-uv run $K lint out.svg                 # 視覚規律の自己点検（出荷前に必ず）
+K=<this skill>/scripts/diagkit.py      # bundled with the skill, self-contained
+uv run $K gen  spec.yaml -o out.svg    # generate (uv resolves dependencies)
+uv run $K png  out.svg                 # PNG through marp-cli, for visual QA
+uv run $K pdf  out.svg                 # PDF, also through marp-cli
+uv run $K lint out.svg                 # check the visual discipline (always, before shipping)
 ```
 
-## ワークフロー
+## Workflow
 
-### 1. 内容の理解と系統の決定（ユーザー確認）
-- ノード（コンポーネント）と辺（データ/制御の流れ）を書き出す。**ノード10前後まで**が適正規模。
-- 系統を選ぶ（**1枚の中では混ぜられない**。迷ったら `AskUserQuestion`）:
-  - `openai` … 技術ブログ・登壇向け。ヘアライン黒＋アクセント面1色、等幅大文字ラベル、開いたV字矢印
-  - `slide` … ビジネススライド向け。淡塗り2系統（a=外部/青、b=自社/橙）、ベタ三角、Arial系
-  - `tailscale` … プロダクトドキュメント向け。暖色地・グレーピル（枠なし）・黒ヒーロー・青い角丸配線・等幅緑メタ
-- 和文ラベルは slide / tailscale 系統が無難（openai系統の等幅大文字は英字前提）。
-- **レイアウトとスタイルは直交**: spec はレイアウトだけを記述し、`gen spec.yaml --style tailscale` で
-  同じ図を別系統に描き分けられる（例: tailscaleっぽいバス合流レイアウトを openai の文法で）。
-  スタイルを替えるとボックス寸法が変わるので、**替えたら目視QAループを回し直す**こと。
+### 1. Understand the content and pick a style (confirm with the user)
+- List the nodes (components) and edges (data or control flow). **About 10 nodes** is the right
+  size.
+- Pick a style. **One diagram uses one style.** If unsure, use `AskUserQuestion`.
+  - `openai` is for tech blogs and talks. Black hairlines with one accent fill, uppercase
+    monospace labels, open V arrowheads.
+  - `slide` is for business slides. Two pale fills (a = external, blue; b = own, orange), solid
+    triangles, Arial.
+  - `tailscale` is for product docs. Warm canvas, borderless gray pills, a black hero, blue
+    rounded wires, green monospace metadata.
+- For Japanese or other CJK labels, prefer the slide or tailscale style. The openai style's
+  uppercase monospace assumes Latin text.
+- **Layout and style are orthogonal.** The spec describes only the layout, and
+  `gen spec.yaml --style tailscale` renders the same diagram in another style (for example, a
+  tailscale-like bus-merge layout drawn with the openai grammar). Changing the style changes box
+  sizes, so **run the visual QA loop again after you switch**.
 
-### 2. グリッド設計（ここが図の品質の8割）
-- 観察された美しい図は**グラフレイアウトではなくグリッド**。まず紙面を「列×行」で考える。
-- 流れの主方向を左→右に。層が明白なら列＝層。中心対象は中央列へ。
-- 所属・信頼境界は**コンテナ（入れ子の囲み）** で表す。色や凡例に頼らない。
-  ただし**コンテナは「所属・信頼境界」という情報が本当にあるときだけ**使う。
-  参照図でもコンテナの無い図は多い。「とりあえず全体を囲ってから中に詰める」のは
-  AIがやりがちな悪癖で、余白を食い潰して情報を何も足さない。迷ったら使わない。
-- 高次数ノードで配線が絡むときの逃げ道（自動ではやらない。宣言で解く）:
-  - **ノード複製**: 同じノードを2箇所に置く（回路図の電源記号方式）
-  - **バス化**: 複数辺を1本の幹線に束ねる
-  - それでも残る交差はそのまま宣言してよい——**ケーシングが自動で入る**ので「意味のある交差」になる
+### 2. Design the grid (this decides most of the diagram's quality)
+- The beautiful diagrams we studied use **a grid, not a graph layout**. Plan the page as
+  columns by rows first.
+- Make the main flow run left to right. If the layers are clear, make each column a layer. Put
+  the central subject in the middle column.
+- Show ownership and trust boundaries with **containers (nested enclosures)**, not with color or
+  a legend. Use a container **only when it carries real ownership or trust-boundary
+  information**. Many reference diagrams have no containers at all. Wrapping everything in one
+  box and packing the nodes inside is a common AI habit. It eats whitespace and adds no
+  information. When in doubt, leave it out.
+- When a high-degree node tangles the wiring, use one of these escapes. diagkit does not apply
+  them automatically, so declare them.
+  - **Duplicate the node.** Place the same node in two spots, like a power symbol on a circuit
+    diagram.
+  - **Use a bus.** Bundle several edges into one trunk.
+  - Declare any crossing that remains as is. **Casing is added automatically**, so the crossing
+    stays readable.
 
-### 3. YAML を書く
+### 3. Write the YAML
 
 ```yaml
 style: openai            # openai | slide
-grid: [3, 2]             # 列, 行
-gutter: [150, 190]       # 列間, 行間（配線チャネルとラベルの通り道。狭いと窮屈になる）
+grid: [3, 2]             # columns, rows
+gutter: [150, 190]       # column gap, row gap (room for wire channels and labels; too narrow feels cramped)
 nodes:
   user:  { cell: [0, 0], icon: "lucide:user", label: "USER" }
   app:   { cell: [0, 1], icon: "lucide:database", label: "APP\nSERVER",
-           sub: "業務ロジック", accent: true }          # accent: openai系統の面
-  tools: { cell: [2, 1], label: "TOOLS", items: [Search, Code] }   # 子ボックス列
-  # slide系統: tone: a|b（塗り+枠の系統）, fill: white（白地+系統枠）,
-  #            fit: true（内容サイズでセル内センタリング）, span: [1,2]（行スパン）, h: 250（最低高）
-  # 役割系: hero: true（主役=黒箱等に写像）, plain: true（箱なし・アイコン+ラベルのみ）,
-  #         layout: chip（アイコンチップ+外ラベル）/ inline / stack, meta: "7.7.7.7"（等幅メタ行）
-  # 見た目調整: icon_size: 36（このノードだけ大きく）, logo: "assets/acme.png"（ロゴ画像。items内でも可）
+           sub: "business logic", accent: true }      # accent: the openai style's fill
+  tools: { cell: [2, 1], label: "TOOLS", items: [Search, Code] }   # row of child boxes
+  # slide style: tone: a|b (fill and border tone), fill: white (white fill with a tone border),
+  #              fit: true (size to content, centered in the cell), span: [1,2] (row span), h: 250 (minimum height)
+  # roles: hero: true (the main node, mapped to a black box or similar), plain: true (no box, icon and label only),
+  #        layout: chip (icon chip with an outside label) / inline / stack, meta: "7.7.7.7" (monospace metadata line)
+  # appearance: icon_size: 36 (larger icon on this node only), logo: "assets/acme.png" (logo image, also allowed in items)
 edges:
   - { from: user.right, to: app.left, from_at: 0.32, to_at: 0.32, label: "REQUEST" }
-  - { from: app.top, to: user.bottom, via: 290, label: "RESPONSE" }  # via=チャネル座標
-  - { from: a.right, to: b.left, both: true }                        # 双方向
-  - { bus: [c1.right, c2.right, c3.right], to: gw.left }             # バス合流（幹線1本+1矢印）
-  - { from: gw.right, bus: [s1.left, s2.left] }                      # ファンアウト（各枝に矢印）
-  - { from: a.right, to: b.left, tone: ok }                          # 意味色: ok(緑) / ng(赤)
-containers:              # 入れ子の領域（tailscale系統ではヘッダー帯+meta付きに描かれる）
+  - { from: app.top, to: user.bottom, via: 290, label: "RESPONSE" }  # via = channel coordinate
+  - { from: a.right, to: b.left, both: true }                        # bidirectional
+  - { bus: [c1.right, c2.right, c3.right], to: gw.left }             # bus merge (one trunk, one arrow)
+  - { from: gw.right, bus: [s1.left, s2.left] }                      # fan-out (an arrow on each branch)
+  - { from: a.right, to: b.left, tone: ok }                          # semantic color: ok (green) / ng (red)
+containers:              # nested regions (drawn with a header band and meta in the tailscale style)
   - { cells: [[1, 0], [2, 1]], tone: b, label: "CLOUDFLARE", icon: "lucide:cloud", meta: "10.0.0.0/24" }
 ```
 
-- **アイコン（線画）は1図面1セット**（lucide / feather / heroicons）。`lucide:user` 形式。
-  実在の名前は各セットのサイトで確認（無い名前は取得時にエラーになる）。
-- **ブランドロゴ・スクリーンショットは積極的に使ってよい**（引用可能。出典URLの明記は通常不要）。
-  公式サイト・公式ブランドリソース等の信頼できるソースからネットで探してダウンロードし、
-  ノード/アイテムの `logo: path/to/file.{svg,png,jpg}` で埋め込む（データURIでSVGに内蔵される）。
-  ロゴは画像スロットに閉じ込められるので線幅規律の対象外。アイコンとロゴの混在は問題ない。
-- **テーマのカスタマイズ**は spec の `theme:` で。**既存トークンの値だけ**上書きできる
-  （色・線幅・角丸・tones・hero など。トークンを増やすことはできない＝色数等の規律は保たれる）:
+- **Use one line-icon set per diagram** (lucide, feather, or heroicons), in the form
+  `lucide:user`. Check that a name exists on the set's site. An unknown name fails when the icon
+  is fetched.
+- **Use brand logos and screenshots freely.** They can be quoted, and a source URL is usually
+  not needed. Find and download them from a trusted source such as the official site or brand
+  resources, then embed them with `logo: path/to/file.{svg,png,jpg}` on a node or item. The
+  generator inlines them into the SVG as data URIs. A logo stays inside its image slot, so the
+  stroke-width rule does not apply to it. Mixing icons and logos is fine.
+- **Customize the theme** with `theme:` in the spec. You can override **only the values of
+  existing tokens** (colors, stroke width, corner radius, tones, hero, and so on). You cannot add
+  tokens, so limits such as the color count still hold.
   ```yaml
   theme:
-    wire: "#0E7B54"            # 配線色
-    tones: { a: ["#EAF4EC", "#2E7D4F"] }   # slide系統の淡面/枠
-    font_scale: 1.4            # 文字だけ一括拡大（スライド用）
+    wire: "#0E7B54"            # wire color
+    tones: { a: ["#EAF4EC", "#2E7D4F"] }   # slide style pale fill / border
+    font_scale: 1.4            # enlarge text only (for slides)
   ```
-- **ノード単位の調整**: `icon_size: 36` でそのノードだけアイコンを大きくできる（主役の強調）。
-- **出力先で文字サイズを変える**: Web掲載用はそのままポン出しでよいが、
-  **スライドに埋め込む図は `theme: { font_scale: 1.3〜1.5 }` で文字を大きくする**
-  （投影ではWeb基準の文字は読めない。デッキ側の minsize と同じ思想）。
-- 往復矢印は2本の辺として `at` をずらして並べる（0.32/0.62 など）。等間隔・対称に。
+- **Per-node tuning.** `icon_size: 36` enlarges the icon on that node only, to emphasize the
+  main node.
+- **Size text for the destination.** A diagram for the web can ship as generated. **For a
+  diagram embedded in slides, enlarge the text with `theme: { font_scale: 1.3 to 1.5 }`.**
+  Web-sized text is unreadable when projected. This follows the same idea as the deck's
+  minimum size.
+- Draw a round trip as two edges with offset `at` values (0.32 and 0.62, for example), evenly
+  spaced and symmetric.
 
-### 4. 生成 → 目視QA → 収束ループ（必ず回す）
-1. `gen` → `png` → **PNG を Read で開いて見る**。見る観点:
-   - 配線に不要な段差ジョグが無いか（両端の `at` が揃っていないサイン。座標は SVG を grep して実測し、
-     `at = (目標y - 箱y) / 箱高` で厳密に合わせる）
-   - Z字配線の `via` がボックスや行の内部を通っていないか（行間チャネルの座標を指定する）
-   - 配線が無関係なボックスを横切っていないか（下をくぐらせるなら `at` で高さを調整）
-   - ラベルの重なり・はみ出し
-2. 直して再生成。**手でSVGを編集しない**（次回の gen で消える。直すのは常に YAML）。
-3. 仕上げに `lint` を通す（線幅・色・直交・ケーシング・書体の自己点検）。**合格するまで出荷しない**。
+### 4. Generate, check by eye, and repeat until clean (always)
+1. Run `gen`, then `png`, then **open the PNG with Read and look at it**. Check for these:
+   - Unneeded stair-step jogs in wires. A jog means the `at` values at the two ends don't line
+     up. Measure the coordinates by grepping the SVG and set `at = (target y - box y) / box
+     height` exactly.
+   - A Z-shaped wire whose `via` runs through a box or a row. Set `via` to a coordinate in the
+     channel between rows.
+   - A wire that crosses an unrelated box. To route it underneath, adjust its height with `at`.
+   - Overlapping or overflowing labels.
+2. Fix and regenerate. **Never edit the SVG by hand.** The next `gen` erases the edit. Always fix
+   the YAML.
+3. Finish by running `lint`, which checks stroke width, colors, orthogonality, casing, and
+   typefaces. **Don't ship until it passes.**
 
-### 5. スライドへの埋め込み
-- marp デッキには SVG をインラインで貼る（`<svg>` そのまま。テキストは選択・検索可能に保たれる）。
-- marp-deck-builder / marp-deck-essence の「例外」（テンプレに無い図）の正式な受け皿がこのスキル。
-  ページの見出し体裁はテンプレから借り、図体だけ diagkit で作る。
-- フォント: openai系統の IBM Plex はスライド側で読み込むか、位置ズレが致命的なら PNG で貼る。
+### 5. Embed in slides
+- Paste the SVG inline into a marp deck (the `<svg>` element as is). The text stays selectable
+  and searchable.
+- This skill is the official home for the "exceptions" in marp-deck-builder and
+  marp-deck-essence (figures the templates don't cover). Borrow the page heading style from the
+  template and build only the figure with diagkit.
+- Fonts. Load the openai style's IBM Plex in the slides, or paste a PNG if layout shifts would
+  be fatal.
 
-## してはいけないこと
-- SVG/HTML/CSS で図を手書きする（このスキルの存在理由の否定）
-- 生成された SVG を手で編集する（YAML を直して再生成する）
-- 系統をまたいだ混色・アイコンセット混在（lint が落とす。ロゴ画像はこの制約の対象外）
-- **意味のないコンテナで囲う**（全ノードを1つのコンテナに入れる等。コンテナは所属・信頼境界の情報があるときだけ）
-- ノード15超の図を1枚に押し込む（分割するか、抽象度を上げる）
+## Don'ts
+- Don't hand-write a diagram in SVG, HTML, or CSS. That defeats the reason this skill exists.
+- Don't edit generated SVG by hand. Fix the YAML and regenerate.
+- Don't mix colors across styles or mix icon sets. lint fails both. Logo images are exempt.
+- **Don't wrap nodes in containers that carry no meaning**, such as one container around every
+  node. Use a container only for ownership or trust-boundary information.
+- Don't squeeze more than 15 nodes into one diagram. Split it, or raise the level of
+  abstraction.
 
-## 参照
-- `scripts/diagkit.py` — 生成器本体（`uv run` で依存自動解決・PEP 723）
-- `examples/` — ゴールデン3枚（gpt-live.yaml=openai系統 / cf-mcp.yaml=slide系統 /
-  ts-vpn.yaml=tailscale系統・バス合流とファンアウトの見本）。
-  **新しい図は必ずいずれかを出発点にコピーして書き換える**（ゼロから書かない）
+## References
+- `scripts/diagkit.py` is the generator (PEP 723, so `uv run` resolves its dependencies).
+- `examples/` holds the three golden diagrams. gpt-live.yaml uses the openai style, cf-mcp.yaml
+  uses the slide style, and ts-vpn.yaml uses the tailscale style and shows a bus merge and a
+  fan-out. **Start every new diagram by copying one of them and editing it.** Don't write one
+  from scratch.

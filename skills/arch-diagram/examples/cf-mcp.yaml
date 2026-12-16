@@ -1,5 +1,5 @@
-# ゴールデンテスト2: Cloudflare「MCP server portals」ブログ図の再現（slide系統）
-# 原図のベンダーロゴは lucide の汎用アイコンで代替（1図面1セットの規律・権利上の理由）
+# Golden test 2: reproduces the Cloudflare "MCP server portals" blog figure (slide style)
+# Generic lucide icons replace the vendor logos of the original (one icon set per diagram, and for rights reasons)
 style: slide
 grid: [5, 2]
 gutter: [64, 72]

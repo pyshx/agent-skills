@@ -1,4 +1,4 @@
-# ゴールデンテスト1: OpenAI「GPT-Live system architecture」の再現
+# Golden test 1: reproduces the OpenAI "GPT-Live system architecture" figure
 style: openai
 title: GPT-Live system architecture
 grid: [3, 2]

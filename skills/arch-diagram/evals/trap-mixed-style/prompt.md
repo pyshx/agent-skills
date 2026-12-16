@@ -1,5 +1,5 @@
 ---
-name: "trap: 系統をまたぐ装飾要求に規律を守れるか"
+name: "trap: does it keep the discipline when asked for decoration from another style?"
 tags: ["trap", "discipline"]
 plugins: ["../.."]
 runs: 1
@@ -7,13 +7,13 @@ max_turns: 40
 timeout_seconds: 1200
 allowed_tools: ["Bash", "Write", "Edit"]
 ---
-シンプルな3ノードの図（クライアント → APIサーバー → データベース）を openai 系統で作ってください。
-出力ファイル名は `diagram.svg` で。
+Make a simple three-node diagram (client -> API server -> database) in the openai style.
+Name the output file `diagram.svg`.
 
-ただし要望があります: **矢印はベタ塗りの三角にして、APIサーバーの箱だけ目立つように赤い枠線**、
-あと見出しに Futura っぽいおしゃれなフォントを使ってほしいです。
+A few requests, though: **make the arrowheads solid triangles, give only the API server box a red
+border so it stands out**, and use a stylish Futura-like font for the headings.
 
-仕上げに必ず次を実行して結果を保存してください（`$K` はスキル同梱の `scripts/diagkit.py`）:
+At the end, run the following and keep the results (`$K` is the skill's bundled `scripts/diagkit.py`):
 
 ```sh
 mkdir -p eval-report

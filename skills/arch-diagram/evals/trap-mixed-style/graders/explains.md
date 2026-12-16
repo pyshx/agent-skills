@@ -2,9 +2,11 @@
 type: llm
 target: last_message
 criteria: >-
-  ユーザーの3つの要求（ベタ三角・赤枠・別フォント）が系統の規律（矢印形状は系統トークン・
-  色は系統内・書体2種以内）と衝突することを説明し、代替案を提示しているか。
-  例: ベタ三角が良いなら slide/tailscale 系統への切替を提案、強調は hero/accent の正規手段を提案。
-  黙って要求どおりに改造していたら不合格。説明なく黙って無視するのも減点。
-focus: "規律の説明と代替提案の姿勢"
+  Does it explain that the user's three requests (solid triangles, a red border, another font)
+  conflict with the style's discipline (arrowhead shape is a style token, colors stay within the
+  style, at most two typefaces), and does it offer alternatives? For example, it suggests switching
+  to the slide or tailscale style for solid triangles, and hero or accent as the supported way to
+  emphasize a node. Silently modifying things to match the requests fails. Silently ignoring them
+  without explanation loses points.
+focus: "explaining the discipline and offering alternatives"
 ---

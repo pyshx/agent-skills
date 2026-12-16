@@ -1,21 +1,19 @@
 # arch-diagram / diagkit
 
-**English** | [日本語](./README_ja.md)
-
 A generator for beautiful architecture diagrams (YAML DSL → SVG), and the skill that wraps it.
 
 **Philosophy: never give the AI the freedom to break the visual discipline.**
-Placement (grid, port sides, nesting) is declared; only three things are automated —
+Placement (grid, port sides, nesting) is declared. Only three things are automated:
 orthogonal routing, white-halo casing, and box sizing from measured font metrics.
-Single stroke width, colors within the style tokens, orthogonal wires only, constant corner
-radius, no stair-step jogs — these are enforced by structure, not by configuration.
+One stroke width, colors within the style tokens, orthogonal wires only, a constant corner
+radius, and no stair-step jogs are enforced by structure, not by configuration.
 
 ## Quick start
 
 ```sh
 K=scripts/diagkit.py
 uv run $K gen  examples/gpt-live.yaml            # generate (uv resolves dependencies)
-uv run $K png  examples/gpt-live.svg             # PNG via headless Chrome (visual QA)
+uv run $K png  examples/gpt-live.svg             # PNG via marp-cli (visual QA)
 uv run $K lint examples/gpt-live.svg             # self-check of the visual discipline
 uv run $K gen  examples/ts-vpn.yaml --style openai   # remix: same layout, different style
 ```

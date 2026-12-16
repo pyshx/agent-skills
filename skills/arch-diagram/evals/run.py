@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""claude plugin eval が有効化されるまでのつなぎランナー。
+"""Stopgap runner until `claude plugin eval` is available.
 
-公式フォーマットのケース（prompt.md / case.yaml / graders/*.md）をそのまま読み、
-各ケースを一時作業ディレクトリで `claude -p` 実行して regex / file_exists で採点する。
-tool_used / llm グレーダーは未対応（skipped）。公式 eval 移行後はこのファイルを捨てる。
+Reads cases in the official format (prompt.md / case.yaml / graders/*.md) as is, runs each
+case with `claude -p` in a temporary work directory, and grades it with regex / file_exists.
+tool_used and llm graders are not supported (skipped). Delete this file once the official
+eval is in use.
 
 usage:
-  python3 run.py --dry-run                 # ケース定義の検証だけ（claude は呼ばない）
-  python3 run.py                           # 全ケース実行（トークン消費大）
-  python3 run.py --case trap-no-template   # 1ケースだけ
-  python3 run.py --model claude-sonnet-5   # 実行モデルを指定
+  python3 run.py --dry-run                 # validate case definitions only (does not call claude)
+  python3 run.py                           # run every case (uses many tokens)
+  python3 run.py --case trap-no-template   # run one case
+  python3 run.py --model claude-sonnet-5   # choose the model to run
 """
 import argparse
 import datetime
@@ -35,7 +36,7 @@ def split_frontmatter(path):
 
 
 def fm_get(fm, key, default=None):
-    """frontmatter 文字列から key の値を素朴に取る（この harness で使うキーだけ対応）"""
+    """Naively read the value of key from a frontmatter string (only the keys this harness uses)."""
     m = re.search(rf'^{key}:\s*(.+?)\s*$', fm, re.M)
     if not m:
         return default
@@ -88,17 +89,17 @@ def load_case(case_dir):
 def validate(case):
     errs = []
     if not case['prompt']:
-        errs.append('prompt 本文が空')
+        errs.append('prompt body is empty')
     for g in case['graders']:
         if g['type'] not in ('regex', 'file_exists', 'tool_used', 'llm', 'tool_order', 'baseline'):
-            errs.append(f"{g['id']}: 未知の type {g['type']}")
+            errs.append(f"{g['id']}: unknown type {g['type']}")
         if g['type'] == 'regex':
             try:
                 re.compile(g['pattern'] or '')
             except re.error as e:
-                errs.append(f"{g['id']}: pattern が不正 ({e})")
+                errs.append(f"{g['id']}: invalid pattern ({e})")
         if g['type'] == 'file_exists' and not g['path']:
-            errs.append(f"{g['id']}: path が無い")
+            errs.append(f"{g['id']}: missing path")
     return errs
 
 
@@ -106,7 +107,7 @@ def grade(case, work, last_message):
     rows = []
     for g in case['graders']:
         if g['type'] in ('tool_used', 'llm', 'tool_order', 'baseline'):
-            rows.append((g['id'], 'skipped', f"runner 未対応 ({g['type']})"))
+            rows.append((g['id'], 'skipped', f"not supported by this runner ({g['type']})"))
             continue
         if g['type'] == 'file_exists':
             ok = bool(glob.glob(os.path.join(work, g['path'])))
@@ -117,7 +118,7 @@ def grade(case, work, last_message):
         if src == 'file':
             fp = os.path.join(work, path)
             if not os.path.exists(fp):
-                rows.append((g['id'], 'FAIL', f'{path} が無い'))
+                rows.append((g['id'], 'FAIL', f'{path} not found'))
                 continue
             text = open(fp, encoding='utf-8', errors='replace').read()
         else:
@@ -168,9 +169,9 @@ def run_case(case, out_root, model):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--case', help='ケースIDで絞る')
+    ap.add_argument('--case', help='run only the case with this ID')
     ap.add_argument('--dry-run', action='store_true')
-    ap.add_argument('--model', help='claude -p に渡すモデル')
+    ap.add_argument('--model', help='model to pass to claude -p')
     a = ap.parse_args()
 
     cases = [load_case(os.path.dirname(p))
@@ -178,7 +179,7 @@ def main():
     if a.case:
         cases = [c for c in cases if c['id'] == a.case]
     if not cases:
-        print('ケースが見つからない'); sys.exit(1)
+        print('no cases found'); sys.exit(1)
 
     bad = False
     for c in cases:
@@ -197,7 +198,7 @@ def main():
     json.dump({'timestamp': ts, 'skill': SKILL_NAME, 'results': results},
               open(os.path.join(out_root, 'results.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=2)
-    print(f"\n結果: {os.path.join(out_root, 'results.json')}")
+    print(f"\nresults: {os.path.join(out_root, 'results.json')}")
 
 
 if __name__ == '__main__':

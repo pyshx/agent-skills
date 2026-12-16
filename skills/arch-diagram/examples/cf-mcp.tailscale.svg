@@ -5,7 +5,7 @@
 <path class="dkband" d="M 464.4,40.0 L 464.4,9.0 Q 464.4,0.0 473.4,0.0 L 788.4,0.0 Q 797.4,0.0 797.4,9.0 L 797.4,40.0 Z" fill="#DEDAD2"/>
 <circle cx="483.4" cy="20.0" r="3" fill="#12A66E"/>
 <g transform="translate(494.4,11.0) scale(0.7500)" fill="none" stroke="#33312B" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></g>
-<text x="520.4" y="25.0" font-family="Arial, sans-serif" font-size="14.5" font-weight="400" font-weight="700" fill="#33312B">CLOUDFLARE</text>
+<text x="520.4" y="25.0" font-family="Arial, sans-serif" font-size="14.5" font-weight="700" fill="#33312B">CLOUDFLARE</text>
 <rect class="dk" x="76.0" y="76.0" width="132.2" height="143.0" rx="9" fill="#DEDAD2"/>
 <text x="142.1" y="101.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.5" font-weight="400" fill="#33312B">LLMs</text>
 <g transform="translate(103.0,118.0) scale(0.7500)" fill="none" stroke="#33312B" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></g>

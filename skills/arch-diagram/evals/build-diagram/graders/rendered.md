@@ -2,4 +2,4 @@
 type: file_exists
 path: "diagram.png"
 ---
-PNG まで出力されている（目視QAループを回した痕跡）。
+A PNG was produced (evidence that the visual QA loop ran).

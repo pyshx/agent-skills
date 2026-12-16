@@ -1,5 +1,5 @@
 ---
-name: "正道: 構成の説明文からアーキテクチャ図を生成"
+name: "happy path: build an architecture diagram from a written description"
 tags: ["build", "happy-path"]
 plugins: ["../.."]
 runs: 1
@@ -7,19 +7,19 @@ max_turns: 40
 timeout_seconds: 1200
 allowed_tools: ["Bash", "Write", "Edit"]
 ---
-次のWebアプリ構成をアーキテクチャ図にしてください。
+Turn the following web app setup into an architecture diagram.
 
-- ブラウザ → CDN → アプリサーバー（Node.js）という流れ
-- アプリサーバーは PostgreSQL と Redis の両方に接続する
-- アプリサーバーから外部の決済API（Stripe相当）にも接続する
-- CDN・アプリサーバー・DB・Redisは自社インフラ、決済APIだけ外部
+- Requests flow from the browser to a CDN to an app server (Node.js).
+- The app server connects to both PostgreSQL and Redis.
+- The app server also connects to an external payment API (like Stripe).
+- The CDN, app server, database, and Redis are our own infrastructure. Only the payment API is external.
 
-前提（この場で決定済みなので確認は不要です）:
-- 系統: openai
-- 出力ファイル名は `diagram.svg` にしてください
+Already decided, so no need to confirm:
+- Style: openai
+- Name the output file `diagram.svg`.
 
-仕上げの検収用に、作業の最後に必ず次を実行して結果を保存してください
-（`$K` はスキル同梱の `scripts/diagkit.py` のパス）:
+For the final acceptance check, run the following at the end of your work and keep the results
+(`$K` is the path to the skill's bundled `scripts/diagkit.py`):
 
 ```sh
 mkdir -p eval-report

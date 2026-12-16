@@ -1,5 +1,5 @@
-# ゴールデンテスト3: Tailscale「Traditional VPN Gateway」図の再現（tailscale系統）
-# レイアウトの新語彙: バス合流（7クライアント→幹線→1矢印）とファンアウト（1本→3分岐）
+# Golden test 3: reproduces the Tailscale "Traditional VPN Gateway" figure (tailscale style)
+# New layout vocabulary: a bus merge (7 clients -> trunk -> 1 arrow) and a fan-out (1 wire -> 3 branches)
 style: tailscale
 grid: [3, 7]
 gutter: [150, 26]
