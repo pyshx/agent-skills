@@ -10,10 +10,11 @@
     {
       "name": "pyshx",
       "description": "All of pyshx's Agent Skills as one plugin, invoked as pyshx:<skill-name>.",
-      "version": "0.3.0",
+      "version": "0.5.0",
       "source": "./",
       "strict": false,
       "skills": [
+        "./skills/arch-diagram",
         "./skills/delegated-work",
         "./skills/eval-review",
         "./skills/explain-diff-html",

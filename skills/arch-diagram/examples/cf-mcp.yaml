@@ -1,0 +1,45 @@
+# Golden test 2: reproduces the Cloudflare "MCP server portals" blog figure (slide style)
+# Generic lucide icons replace the vendor logos of the original (one icon set per diagram, and for rights reasons)
+style: slide
+grid: [5, 2]
+gutter: [64, 72]
+margin: 76
+
+nodes:
+  llms:     { cell: [0, 0], tone: a, fit: true, label: "LLMs",
+              items: [ { icon: "lucide:message-circle", label: ChatGPT },
+                       { icon: "lucide:box", label: CURSOR },
+                       { icon: "lucide:cloud", label: Workers } ] }
+  user:     { cell: [0, 1], tone: a, fit: true, icon: "lucide:laptop", label: "User" }
+  aigw:     { cell: [1, 0], tone: b, fit: true, icon: "lucide:cpu", label: "AI Gateway" }
+  mcpc:     { cell: [1, 1], tone: a, fit: true, label: "MCP clients",
+              items: [ { icon: "lucide:terminal", label: opencode },
+                       { icon: "lucide:globe", label: "Open WebUI" },
+                       { icon: "lucide:message-square", label: LibreChat } ] }
+  portals:  { cell: [2, 0], span: [1, 2], fit: true, tone: a, fill: white, h: 250,
+              icon: "lucide:bot", label: "MCP server\nportals" }
+  remote:   { cell: [3, 0], tone: a, fill: white, fit: true,
+              icon: "lucide:server", label: "Remote MCP\nservers" }
+  ztna:     { cell: [3, 1], tone: b, fill: white, fit: true,
+              icon: "lucide:shield-check", label: "ZTNA\n(Access)" }
+  internal: { cell: [4, 0], tone: a, fit: true, label: "Internal services",
+              items: [ { icon: "lucide:database", label: ClickHouse },
+                       { icon: "lucide:snowflake", label: Snowflake } ] }
+  saas:     { cell: [4, 1], tone: a, fit: true, label: "SaaS MCP servers",
+              items: [ { icon: "lucide:hash", label: Slack },
+                       { icon: "lucide:cloud", label: Salesforce },
+                       { icon: "lucide:git-branch", label: GitHub } ] }
+
+containers:
+  - { cells: [[2, 0], [3, 1]], tone: b, label: "CLOUDFLARE", icon: "lucide:cloud" }
+
+edges:
+  - { from: llms.right, to: aigw.left, both: true }
+  - { from: aigw.bottom, to: mcpc.top, both: true }
+  - { from: user.right, to: mcpc.left }
+  - { from: mcpc.right, to: portals.left, from_at: 0.17, to_at: 0.75 }
+  - { from: portals.right, to: remote.left, from_at: 0.044, to_at: 0.5 }
+  - { from: remote.bottom, to: ztna.top, from_at: 0.42, to_at: 0.42 }
+  - { from: ztna.top, to: remote.bottom, from_at: 0.58, to_at: 0.58 }
+  - { from: remote.right, to: internal.left }
+  - { from: portals.bottom, to: saas.left, from_at: 0.8, to_at: 0.9 }

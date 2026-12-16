@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 924 654" width="924" height="654" role="img">
+<rect width="924" height="654" fill="#111111"/>
+<defs><marker id="me0" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="8.5" refY="5" orient="auto"><path d="M1,1 L8.5,5 L1,9" fill="none" stroke="#111111" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M1,1 L8.5,5 L1,9" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ms0" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="8.5" refY="5" orient="auto-start-reverse"><path d="M1,1 L8.5,5 L1,9" fill="none" stroke="#111111" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M1,1 L8.5,5 L1,9" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text x="48" y="62" font-family="IBM Plex Sans, sans-serif" font-size="22.0" font-weight="600" fill="#F2F2F2">GPT-Live system architecture</text>
+<rect class="dk" x="48.0" y="94.0" width="176.0" height="134.0" rx="8" fill="#111111" stroke="#F2F2F2" stroke-width="1.6"/>
+<g transform="translate(123.0,134.0) scale(1.0833)" fill="none" stroke="#F2F2F2" stroke-width="1.477" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+  <circle cx="12" cy="7" r="4" /></g>
+<text x="136.0" y="183.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#F2F2F2">USER</text>
+<rect class="dk" x="374.0" y="94.0" width="176.2" height="134.0" rx="8" fill="#111111" stroke="#F2F2F2" stroke-width="1.6"/>
+<g transform="translate(449.1,124.0) scale(1.0833)" fill="none" stroke="#F2F2F2" stroke-width="1.477" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" />
+  <line x1="8" x2="16" y1="21" y2="21" />
+  <line x1="12" x2="12" y1="17" y2="21" /></g>
+<text x="462.1" y="173.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#F2F2F2">MEDIA</text>
+<text x="462.1" y="193.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#F2F2F2">FRONTEND</text>
+<rect class="dk" x="700.2" y="94.0" width="176.2" height="134.0" rx="8" fill="#111111" stroke="#F2F2F2" stroke-width="1.6"/>
+<g transform="translate(775.2,113.0) scale(1.0833)" fill="none" stroke="#F2F2F2" stroke-width="1.477" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" /></g>
+<text x="788.2" y="162.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#F2F2F2">GPT-LIVE-1</text>
+<text x="788.2" y="182.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#F2F2F2">MODEL INSTANCE</text>
+<text x="788.2" y="204.0" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13.0" font-weight="400" fill="#F2F2F2">Voice model</text>
+<rect class="dk" x="48.0" y="418.0" width="176.0" height="188.0" rx="8" fill="#1E2A47" stroke="#F2F2F2" stroke-width="1.6"/>
+<g transform="translate(123.0,455.0) scale(1.0833)" fill="none" stroke="#F2F2F2" stroke-width="1.477" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+  <path d="M3 12A9 3 0 0 0 21 12" /></g>
+<text x="136.0" y="504.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#F2F2F2">APPLICATION</text>
+<text x="136.0" y="524.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#F2F2F2">SERVER</text>
+<text x="136.0" y="546.0" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13.0" font-weight="400" fill="#F2F2F2">Delegation and</text>
+<text x="136.0" y="564.0" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13.0" font-weight="400" fill="#F2F2F2">business logic</text>
+<rect class="dk" x="374.0" y="418.0" width="176.2" height="188.0" rx="8" fill="#1E2A47" stroke="#F2F2F2" stroke-width="1.6"/>
+<g transform="translate(449.1,464.0) scale(1.0833)" fill="none" stroke="#F2F2F2" stroke-width="1.477" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+  <path d="M20 3v4" />
+  <path d="M22 5h-4" />
+  <path d="M4 17v2" />
+  <path d="M5 18H3" /></g>
+<text x="462.1" y="513.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#F2F2F2">GPT-5.5</text>
+<text x="462.1" y="533.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#F2F2F2">MODEL INSTANCE</text>
+<text x="462.1" y="555.0" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13.0" font-weight="400" fill="#F2F2F2">Text model</text>
+<rect class="dk" x="700.2" y="418.0" width="176.2" height="188.0" rx="8" fill="#1E2A47" stroke="#F2F2F2" stroke-width="1.6"/>
+<text x="788.2" y="452.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14.0" font-weight="500" letter-spacing="0.08em" fill="#F2F2F2">TOOLS</text>
+<rect class="dk" x="722.2" y="465.0" width="132.16" height="34" rx="5" fill="#111111" stroke="#F2F2F2" stroke-width="1.6"/>
+<text x="788.2" y="486.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13.0" font-weight="400" fill="#F2F2F2">Search</text>
+<rect class="dk" x="722.2" y="509.0" width="132.16" height="34" rx="5" fill="#111111" stroke="#F2F2F2" stroke-width="1.6"/>
+<text x="788.2" y="530.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13.0" font-weight="400" fill="#F2F2F2">Code</text>
+<rect class="dk" x="722.2" y="553.0" width="132.16" height="34" rx="5" fill="#111111" stroke="#F2F2F2" stroke-width="1.6"/>
+<text x="788.2" y="574.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13.0" font-weight="400" fill="#F2F2F2">Retrieval</text>
+<path d="M 226.5,136.9 L 371.5,136.9" fill="none" stroke="#111111" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 224.0,136.9 L 374.0,136.9" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#me0)"/>
+<text x="299.0" y="127.9" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13.0" font-weight="500" letter-spacing="0.08em" fill="#F2F2F2" paint-order="stroke" stroke="#111111" stroke-width="6" stroke-linejoin="round">USER AUDIO</text>
+<path d="M 371.5,177.1 L 226.5,177.1" fill="none" stroke="#111111" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 374.0,177.1 L 224.0,177.1" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#me0)"/>
+<text x="299.0" y="168.1" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13.0" font-weight="500" letter-spacing="0.08em" fill="#F2F2F2" paint-order="stroke" stroke="#111111" stroke-width="6" stroke-linejoin="round">ASSISTANT AUDIO</text>
+<path d="M 552.7,136.9 L 697.7,136.9" fill="none" stroke="#111111" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 550.2,136.9 L 700.2,136.9" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#me0)"/>
+<path d="M 697.7,177.1 L 552.7,177.1" fill="none" stroke="#111111" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 700.2,177.1 L 550.2,177.1" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#me0)"/>
+<path d="M 412.8,230.5 L 412.8,290.0 L 100.8,290.0 L 100.8,415.5" fill="none" stroke="#111111" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 412.8,228.0 L 412.8,290.0 L 100.8,290.0 L 100.8,418.0" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#me0)"/>
+<text x="241.2" y="281.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13.0" font-weight="500" letter-spacing="0.08em" fill="#F2F2F2" paint-order="stroke" stroke="#111111" stroke-width="6" stroke-linejoin="round">DELEGATION REQUEST</text>
+<path d="M 174.7,415.5 L 174.7,360.0 L 479.7,360.0 L 479.7,230.5" fill="none" stroke="#111111" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 174.7,418.0 L 174.7,360.0 L 479.7,360.0 L 479.7,228.0" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#me0)"/>
+<text x="312.0" y="351.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13.0" font-weight="500" letter-spacing="0.08em" fill="#F2F2F2" paint-order="stroke" stroke="#111111" stroke-width="6" stroke-linejoin="round">RESULTS/GUIDANCE</text>
+<path d="M 226.5,483.8 L 371.5,483.8" fill="none" stroke="#111111" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 224.0,483.8 L 374.0,483.8" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#me0)"/>
+<text x="299.0" y="474.8" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13.0" font-weight="500" letter-spacing="0.08em" fill="#F2F2F2" paint-order="stroke" stroke="#111111" stroke-width="6" stroke-linejoin="round">REQUEST</text>
+<path d="M 371.5,545.8 L 226.5,545.8" fill="none" stroke="#111111" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 374.0,545.8 L 224.0,545.8" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#me0)"/>
+<text x="299.0" y="536.8" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13.0" font-weight="500" letter-spacing="0.08em" fill="#F2F2F2" paint-order="stroke" stroke="#111111" stroke-width="6" stroke-linejoin="round">RESULTS/GUIDANCE</text>
+<path d="M 552.7,483.8 L 697.7,483.8" fill="none" stroke="#111111" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 550.2,483.8 L 700.2,483.8" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#me0)"/>
+<path d="M 697.7,545.8 L 552.7,545.8" fill="none" stroke="#111111" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 700.2,545.8 L 550.2,545.8" fill="none" stroke="#F2F2F2" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#me0)"/>
+<!-- diagkit:{"style": "openai", "stroke": 1.6, "ink": "#F2F2F2", "paper": "#111111", "colors": ["#111111", "#1E2A47", "#8B857A", "#F2F2F2"], "crossings": 0, "casings": 0, "jogs": 0} -->
+</svg>

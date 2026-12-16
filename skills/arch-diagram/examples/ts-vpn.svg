@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 875 858" width="875" height="858" role="img">
+<rect width="875" height="858" fill="#F4F2ED"/>
+<defs><marker id="me0" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="9.5" refY="5" orient="auto"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#F4F2ED" stroke="#F4F2ED" stroke-width="3.5" stroke-linejoin="round"/><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#7E97EA"/></marker><marker id="ms0" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="9.5" refY="5" orient="auto-start-reverse"><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#F4F2ED" stroke="#F4F2ED" stroke-width="3.5" stroke-linejoin="round"/><path d="M0.5,1 L10,5 L0.5,9 Z" fill="#7E97EA"/></marker></defs>
+<rect class="dk" x="646.8" y="20.0" width="154.0" height="762.0" rx="9" fill="#FCFBF9" stroke="#E4E0D8" stroke-width="1.8"/>
+<path class="dkband" d="M 646.8,72.0 L 646.8,29.0 Q 646.8,20.0 655.8,20.0 L 791.8,20.0 Q 800.8,20.0 800.8,29.0 L 800.8,72.0 Z" fill="#DEDAD2"/>
+<circle cx="665.8" cy="39.0" r="3" fill="#12A66E"/>
+<g transform="translate(676.8,30.0) scale(0.7500)" fill="none" stroke="#33312B" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1" />
+  <rect x="2" y="16" width="6" height="6" rx="1" />
+  <rect x="9" y="2" width="6" height="6" rx="1" />
+  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+  <path d="M12 12V8" /></g>
+<text x="702.8" y="42.0" font-family="Arial, sans-serif" font-size="14.5" font-weight="700" fill="#33312B">Subnet</text>
+<text x="702.8" y="60.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12.5" font-weight="500" letter-spacing="0.02em" fill="#8B857A">10.0.0.0/24</text>
+<rect class="dk" x="104.0" y="96.0" width="94.1" height="42.0" rx="9" fill="#DEDAD2"/>
+<g transform="translate(118.0,107.0) scale(0.8333)" fill="none" stroke="#33312B" stroke-width="2.160" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" />
+  <line x1="8" x2="16" y1="21" y2="21" />
+  <line x1="12" x2="12" y1="17" y2="21" /></g>
+<text x="147.0" y="122.0" font-family="Arial, sans-serif" font-size="14.5" font-weight="400" fill="#33312B">Client</text>
+<rect class="dk" x="104.0" y="200.0" width="94.1" height="42.0" rx="9" fill="#DEDAD2"/>
+<g transform="translate(118.0,211.0) scale(0.8333)" fill="none" stroke="#33312B" stroke-width="2.160" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+  <path d="M12 18h.01" /></g>
+<text x="147.0" y="226.0" font-family="Arial, sans-serif" font-size="14.5" font-weight="400" fill="#33312B">Client</text>
+<rect class="dk" x="104.0" y="304.0" width="94.1" height="42.0" rx="9" fill="#DEDAD2"/>
+<g transform="translate(118.0,315.0) scale(0.8333)" fill="none" stroke="#33312B" stroke-width="2.160" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" />
+  <line x1="8" x2="16" y1="21" y2="21" />
+  <line x1="12" x2="12" y1="17" y2="21" /></g>
+<text x="147.0" y="330.0" font-family="Arial, sans-serif" font-size="14.5" font-weight="400" fill="#33312B">Client</text>
+<rect class="dk" x="104.0" y="408.0" width="94.1" height="42.0" rx="9" fill="#DEDAD2"/>
+<g transform="translate(118.0,419.0) scale(0.8333)" fill="none" stroke="#33312B" stroke-width="2.160" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" />
+  <line x1="8" x2="16" y1="21" y2="21" />
+  <line x1="12" x2="12" y1="17" y2="21" /></g>
+<text x="147.0" y="434.0" font-family="Arial, sans-serif" font-size="14.5" font-weight="400" fill="#33312B">Client</text>
+<rect class="dk" x="104.0" y="512.0" width="94.1" height="42.0" rx="9" fill="#DEDAD2"/>
+<g transform="translate(118.0,523.0) scale(0.8333)" fill="none" stroke="#33312B" stroke-width="2.160" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+  <path d="M12 18h.01" /></g>
+<text x="147.0" y="538.0" font-family="Arial, sans-serif" font-size="14.5" font-weight="400" fill="#33312B">Client</text>
+<rect class="dk" x="104.0" y="616.0" width="94.1" height="42.0" rx="9" fill="#DEDAD2"/>
+<g transform="translate(118.0,627.0) scale(0.8333)" fill="none" stroke="#33312B" stroke-width="2.160" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+  <path d="M12 18h.01" /></g>
+<text x="147.0" y="642.0" font-family="Arial, sans-serif" font-size="14.5" font-weight="400" fill="#33312B">Client</text>
+<rect class="dk" x="104.0" y="720.0" width="94.1" height="42.0" rx="9" fill="#DEDAD2"/>
+<g transform="translate(118.0,731.0) scale(0.8333)" fill="none" stroke="#33312B" stroke-width="2.160" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" />
+  <line x1="8" x2="16" y1="21" y2="21" />
+  <line x1="12" x2="12" y1="17" y2="21" /></g>
+<text x="147.0" y="746.0" font-family="Arial, sans-serif" font-size="14.5" font-weight="400" fill="#33312B">Client</text>
+<rect class="dk" x="414.4" y="406.0" width="46" height="46" rx="11" fill="#1F1E1A"/>
+<g transform="translate(424.4,416.0) scale(1.0833)" fill="none" stroke="#FFFFFF" stroke-width="1.662" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" /></g>
+<text x="437.4" y="474.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.5" font-weight="400" fill="#33312B">Traditional VPN Gateway</text>
+<rect x="700.8" y="175.0" width="46" height="46" rx="11" fill="#DEDAD2"/>
+<g transform="translate(711.8,186.0) scale(1.0000)" fill="none" stroke="#33312B" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+  <line x1="6" x2="6.01" y1="6" y2="6" />
+  <line x1="6" x2="6.01" y1="18" y2="18" /></g>
+<text x="723.8" y="243.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.5" font-weight="400" fill="#33312B">Server</text>
+<text x="723.8" y="262.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12.5" font-weight="500" letter-spacing="0.02em" fill="#0E7B54">7.7.7.7</text>
+<rect x="700.8" y="383.0" width="46" height="46" rx="11" fill="#DEDAD2"/>
+<g transform="translate(711.8,394.0) scale(1.0000)" fill="none" stroke="#33312B" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+  <line x1="6" x2="6.01" y1="6" y2="6" />
+  <line x1="6" x2="6.01" y1="18" y2="18" /></g>
+<text x="723.8" y="451.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.5" font-weight="400" fill="#33312B">Server</text>
+<text x="723.8" y="470.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12.5" font-weight="500" letter-spacing="0.02em" fill="#0E7B54">2.2.2.2</text>
+<rect x="700.8" y="591.0" width="46" height="46" rx="11" fill="#DEDAD2"/>
+<g transform="translate(711.8,602.0) scale(1.0000)" fill="none" stroke="#33312B" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+  <line x1="6" x2="6.01" y1="6" y2="6" />
+  <line x1="6" x2="6.01" y1="18" y2="18" /></g>
+<text x="723.8" y="659.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.5" font-weight="400" fill="#33312B">Server</text>
+<text x="723.8" y="678.0" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12.5" font-weight="500" letter-spacing="0.02em" fill="#0E7B54">9.9.9.9</text>
+<path d="M 200.5,117.0 L 296.2,117.0 Q 306.2,117.0 306.2,127.0 L 306.2,426.5" fill="none" stroke="#F4F2ED" stroke-width="5.3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 198.0,117.0 L 296.2,117.0 Q 306.2,117.0 306.2,127.0 L 306.2,429.0" fill="none" stroke="#7E97EA" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 200.5,221.0 L 296.2,221.0 Q 306.2,221.0 306.2,231.0 L 306.2,426.5" fill="none" stroke="#F4F2ED" stroke-width="5.3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 198.0,221.0 L 296.2,221.0 Q 306.2,221.0 306.2,231.0 L 306.2,429.0" fill="none" stroke="#7E97EA" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 200.5,325.0 L 296.2,325.0 Q 306.2,325.0 306.2,335.0 L 306.2,426.5" fill="none" stroke="#F4F2ED" stroke-width="5.3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 198.0,325.0 L 296.2,325.0 Q 306.2,325.0 306.2,335.0 L 306.2,429.0" fill="none" stroke="#7E97EA" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 200.5,429.0 L 306.2,429.0 L 306.2,429.0" fill="none" stroke="#F4F2ED" stroke-width="5.3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 198.0,429.0 L 306.2,429.0 L 306.2,429.0" fill="none" stroke="#7E97EA" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 200.5,533.0 L 296.2,533.0 Q 306.2,533.0 306.2,523.0 L 306.2,431.5" fill="none" stroke="#F4F2ED" stroke-width="5.3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 198.0,533.0 L 296.2,533.0 Q 306.2,533.0 306.2,523.0 L 306.2,429.0" fill="none" stroke="#7E97EA" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 200.5,637.0 L 296.2,637.0 Q 306.2,637.0 306.2,627.0 L 306.2,431.5" fill="none" stroke="#F4F2ED" stroke-width="5.3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 198.0,637.0 L 296.2,637.0 Q 306.2,637.0 306.2,627.0 L 306.2,429.0" fill="none" stroke="#7E97EA" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 200.5,741.0 L 296.2,741.0 Q 306.2,741.0 306.2,731.0 L 306.2,431.5" fill="none" stroke="#F4F2ED" stroke-width="5.3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 198.0,741.0 L 296.2,741.0 Q 306.2,741.0 306.2,731.0 L 306.2,429.0" fill="none" stroke="#7E97EA" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 308.7,429.0 L 411.9,429.0" fill="none" stroke="#F4F2ED" stroke-width="5.3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 306.2,429.0 L 414.4,429.0" fill="none" stroke="#7E97EA" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#me0)"/>
+<path d="M 462.9,429.0 L 562.1,429.0" fill="none" stroke="#F4F2ED" stroke-width="5.3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 460.4,429.0 L 564.6,429.0" fill="none" stroke="#7E97EA" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 564.6,426.5 L 564.6,231.0 Q 564.6,221.0 574.6,221.0 L 666.3,221.0" fill="none" stroke="#F4F2ED" stroke-width="5.3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 564.6,429.0 L 564.6,231.0 Q 564.6,221.0 574.6,221.0 L 668.8,221.0" fill="none" stroke="#7E97EA" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#me0)"/>
+<path d="M 564.6,429.0 L 564.6,429.0 L 666.3,429.0" fill="none" stroke="#F4F2ED" stroke-width="5.3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 564.6,429.0 L 564.6,429.0 L 668.8,429.0" fill="none" stroke="#7E97EA" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#me0)"/>
+<path d="M 564.6,431.5 L 564.6,627.0 Q 564.6,637.0 574.6,637.0 L 666.3,637.0" fill="none" stroke="#F4F2ED" stroke-width="5.3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path class="dkwire" d="M 564.6,429.0 L 564.6,627.0 Q 564.6,637.0 574.6,637.0 L 668.8,637.0" fill="none" stroke="#7E97EA" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#me0)"/>
+<!-- diagkit:{"style": "tailscale", "stroke": 1.8, "ink": "#33312B", "paper": "#F4F2ED", "colors": ["#0E7B54", "#12A66E", "#1F1E1A", "#33312B", "#7E97EA", "#8B857A", "#C9564F", "#DEDAD2", "#E4E0D8", "#F4F2ED", "#FCFBF9", "#FFFFFF"], "crossings": 0, "casings": 0, "jogs": 0} -->
+</svg>
