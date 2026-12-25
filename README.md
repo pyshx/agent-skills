@@ -22,6 +22,8 @@ Agent Skills I use for everyday development. Each skill is a directory with a `S
 | `secure-change` | Security rules for changes that touch reach, identity, permissions, secrets, data, untrusted input, the supply chain, or detection: secure defaults, handling findings, and the security rows for plans, verification, review, and rollout |
 | `research-depth` | Do research like a good PhD student: pick one idea and push it past the edge of what is known instead of spreading effort across shallow directions |
 | `arch-diagram` | Draw architecture and system diagrams for slides or posts with diagkit: declare the grid layout and wiring in YAML and the generator enforces the visual rules (one stroke width, colors from a style's tokens, orthogonal wires). Five styles (openai, slide, tailscale, claude, modal), swappable with `--style`, each with a light and a dark theme (`--theme dark`); PNG and PDF export through marp-cli |
+| `llm-evals` | Measure and improve the quality of LLM products: find failures by reading traces, agree on labels, build code checks and validated LLM judges, test retrieval, agents, and conversations, and run evals in CI and production |
+| `observability-practice` | Make production software explainable: design wide events and traces, investigate incidents, set SLOs and burn-rate alerts, control telemetry cost, choose storage and vendors, and observe LLM systems |
 
 ## Install
 
