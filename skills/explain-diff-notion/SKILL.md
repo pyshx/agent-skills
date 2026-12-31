@@ -37,5 +37,6 @@ Produce a rich explanation of a code change as a Notion page, using the Notion M
 
 - Create a new page with the Notion MCP tools and return its URL. If no destination was given and no obvious parent page exists, ask where to put it before creating.
 - Write with the clarity and flow of Martin Kleppmann — engaging, classic style, smooth transitions between sections.
+- Choose and place charts, diagrams, and HTML blocks as `notion-writing` describes.
 - Diagrams: pick a small number of diagram families and reuse them throughout the explanation. Always include example data.
 - Use callouts for key concepts, definitions, and important edge cases.

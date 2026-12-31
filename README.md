@@ -14,6 +14,7 @@ Agent Skills I use for everyday development. Each skill is a directory with a `S
 | `shared-doc-writing` | Write documents meant to get a reaction (proposals, design docs, PR descriptions, READMEs, specs): decide the reader, lead with the conclusion, separate verified facts from assumptions. Includes rules for Japanese prose |
 | `explain-diff-html` | When a unit of code change is finished, produce a self-contained interactive HTML page that explains it |
 | `explain-diff-notion` | Explain a code change as a Notion page to share with a team. Needs the Notion MCP tools |
+| `notion-writing` | Write a Notion page for other people: prose first, native charts for amounts, and small interactive HTML blocks beside the text they explain. Needs the Notion MCP tools |
 | `mathland` | On request, build an interactive tool (stepper, trace viewer, time scrubber, command center) driven by real system state, so you understand a system by driving it. The idea is Seymour Papert's "Mathland", as applied to code by Geoffrey Litt in "Understanding is the new bottleneck" |
 | `web-research` | Look up external facts (library usage, versions, config keys, pricing, news) instead of answering from memory, and cite sources |
 | `open-in-editor` | Open a file from the current Git worktree in VS Code or Cursor, in that worktree's window |
