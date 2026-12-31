@@ -1,6 +1,6 @@
 # agent-skills
 
-Agent Skills I use for everyday development. Each skill is a directory with a `SKILL.md`, so it works with Claude Code, Codex, and any agent that reads the Agent Skills format. In Claude Code, all skills install as one plugin and are invoked as `pyshx:<skill-name>`.
+Agent Skills I use for everyday development. Each skill is a directory with a `SKILL.md`, so it works with Claude Code, Codex, and any agent that reads the Agent Skills format. They can also be installed as one Claude Code plugin.
 
 ## Skills
 
@@ -28,19 +28,28 @@ Agent Skills I use for everyday development. Each skill is a directory with a `S
 
 ## Install
 
-### Claude Code
+Install every skill for Claude Code, Codex, and Pi with [`npx skills`](https://github.com/vercel-labs/skills):
 
 ```
-/plugin marketplace add pyshx/agent-skills
-/plugin install pyshx@pyshx-agent-skills
+npx skills add pyshx/agent-skills -g -a claude-code -a codex -a pi -s '*' -y
 ```
 
-### Other agents
+Run the same command again to update. It also adds new skills. Set `DISABLE_TELEMETRY=1` to turn off the tool's usage data.
+
+To choose skills:
 
 ```
 npx skills add pyshx/agent-skills --list
 npx skills add pyshx/agent-skills --skill verification-record
-gh skill install pyshx/agent-skills verification-record
+```
+
+### As a Claude Code plugin
+
+The plugin has the same skills, invoked as `pyshx:<skill-name>`. Use the plugin or `npx skills`, not both, or each skill appears twice.
+
+```
+/plugin marketplace add pyshx/agent-skills
+/plugin install pyshx@pyshx-agent-skills
 ```
 
 ## Skills I use from elsewhere

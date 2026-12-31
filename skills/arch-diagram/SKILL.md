@@ -9,7 +9,7 @@ description: >-
   orthogonal wires, casing at crossings). There are five style presets (openai = monospace
   hairlines, slide = two pale fills, tailscale = gray pills with blue rounded wires, claude =
   ivory cards with a terracotta accent, modal = near-black with a green accent), each with a
-  light and a dark theme. Layout and style are orthogonal, so --style swaps the style of the
+  light and a dark theme. --style swaps the style of the
   same layout and --theme dark switches it to dark mode. Also used to embed inline SVG in marp
   slides.
 
